@@ -1,0 +1,4324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marvellous Beauty Parlour</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.20/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <style>
+      /* =====================================================
+         BASE — tokens, reset, shared elements
+         ===================================================== */
+      :root {
+        --navy: #0b3d5c;
+        --ocean: #146c94;
+        --azure: hsl(201, 69%, 67%);
+        --sky: #bfe6f2;
+        --seafoam: #eef8f8;
+        --pearl: #fbfeff;
+        --foam: #ffffff;
+        --ink: #1f2d3a;
+        --muted: #5b7180;
+
+        --sp-1: 0.8rem;
+        --sp-2: 1.6rem;
+        --sp-3: 2.4rem;
+        --sp-4: 3.2rem;
+        --sp-5: 4.8rem;
+        --sp-6: 6.4rem;
+
+        --radius-s: 10px;
+        --radius-m: 18px;
+        --radius-pill: 999px;
+
+        --shadow-soft: 0 12px 34px rgba(11, 61, 92, 0.1);
+        --shadow-lift: 0 20px 46px rgba(11, 61, 92, 0.18);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+      }
+      html {
+        font-size: 62.5%;
+      }
+      /* Lenis' recommended base rules (stops native smooth-scroll fighting it) */
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      .lenis.lenis-stopped {
+        overflow: hidden;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+      /* page gradient on a fixed layer (cheaper than background-attachment: fixed) */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        background: linear-gradient(
+          180deg,
+          #dcf0f8 0%,
+          #edf7fb 45%,
+          var(--pearl) 100%
+        );
+      }
+      h1,
+      h2,
+      h3,
+      .logo {
+        font-family: "Playfair Display", serif;
+        color: var(--navy);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--azure);
+        outline-offset: 3px;
+      }
+      ::selection {
+        background: var(--ocean);
+        color: var(--foam);
+      }
+      .w-full {
+        width: calc(100vw - 3rem);
+        max-width: 1300px;
+        margin: auto;
+      }
+      .heading {
+        font-family: "Playfair Display", serif;
+        color: var(--navy);
+        letter-spacing: -0.01em;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        padding: 1.4rem 2.9rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        font-size: 1.4rem;
+        cursor: pointer;
+        border: 2px solid transparent;
+        background: var(--ocean);
+        color: var(--foam);
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.35s var(--ease),
+          box-shadow 0.35s var(--ease),
+          background-color 0.35s var(--ease);
+      }
+      .btn:hover {
+        background: var(--navy);
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lift);
+      }
+      /* eyebrow label (hero + Our Work) */
+      .lines {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-size: 1.3rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--azure);
+        font-weight: 600;
+        margin-bottom: var(--sp-2);
+      }
+      .lines::before,
+      .lines::after {
+        content: "";
+        display: inline-block;
+        width: 24px;
+        height: 2px;
+        background: var(--azure);
+      }
+      /* short gradient divider (Our Work, packages, home services) */
+      .rule {
+        display: block;
+        width: 6rem;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--ocean), var(--azure));
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes fade-up {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 24px, 0);
+        }
+      }
+
+      /* ---- BASE media ---- */
+      @media (max-width: 1024px) {
+        .btn {
+          padding: 1.1rem 2.2rem;
+          font-size: 1.3rem;
+        }
+      }
+      @media (max-width: 480px) {
+        html {
+          font-size: 52%;
+        }
+      }
+
+      /* =====================================================
+         HEADER / NAV + MOBILE MENU
+         ===================================================== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100vw - 3rem);
+        max-width: 1300px;
+        padding: 1.4rem 0;
+        z-index: 999;
+      }
+      header nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.8rem 1.6rem;
+        border-radius: var(--radius-pill);
+        transition:
+          background-color 0.4s var(--ease),
+          box-shadow 0.4s var(--ease);
+        position: relative;
+      }
+      header.is-scrolled nav {
+        background: rgba(251, 254, 255, 0.8);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: var(--shadow-soft);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .logo svg {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+      }
+      .logo .accent {
+        color: var(--ocean);
+      }
+      nav .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2.4rem;
+      }
+      nav .nav-links a {
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: var(--navy);
+        transition: color 0.3s var(--ease);
+      }
+      nav .nav-links a:hover {
+        color: var(--ocean);
+      }
+
+      /* hamburger: standalone fixed element so it can sit above the panel */
+      .nav-toggle {
+        display: none;
+        position: fixed;
+        top: 18px;
+        right: calc(1.5rem + 1.2rem);
+        z-index: 1100;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(20, 108, 148, 0.16);
+        background: var(--seafoam);
+        border-radius: var(--radius-s);
+        cursor: pointer;
+        transition:
+          background-color 0.3s var(--ease),
+          border-color 0.3s var(--ease),
+          box-shadow 0.3s var(--ease),
+          transform 0.15s var(--ease);
+      }
+      .nav-toggle:hover {
+        background: var(--sky);
+      }
+      .nav-toggle:active {
+        transform: scale(0.93);
+      }
+      .nav-toggle span {
+        display: block;
+        width: 20px;
+        height: 2.5px;
+        background: var(--ocean);
+        border-radius: 2px;
+        transition:
+          transform 0.32s var(--ease),
+          opacity 0.2s var(--ease),
+          background-color 0.3s var(--ease);
+      }
+      /* open state: frosted button so it stays visible on the blue panel */
+      .nav-toggle.is-active {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.45);
+        box-shadow: none;
+      }
+      .nav-toggle.is-active span {
+        background: var(--foam);
+      }
+      .nav-toggle.is-active span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+      }
+      .nav-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-toggle.is-active span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+      }
+
+      /* slide-in menu: same look as the contact band — ocean-to-navy
+         gradient, soft sky glow, faint butterfly pattern, white text */
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(320px, 86vw);
+        height: 100vh;
+        height: 100svh;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% -10%,
+            rgba(145, 214, 240, 0.28),
+            transparent 55%
+          ),
+          linear-gradient(170deg, var(--ocean) 0%, var(--navy) 100%);
+        border-radius: 28px 0 0 28px;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition:
+          transform 0.5s var(--ease),
+          visibility 0s linear 0.5s;
+        z-index: 1000;
+        box-shadow: -12px 0 40px rgba(11, 61, 92, 0.35);
+        display: flex;
+        align-items: center;
+      }
+      /* the brand butterfly pattern, barely there (same as the contact band) */
+      .mobile-menu::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url("./images/butterfly-pattern.webp") 0 0 / 340px auto;
+        filter: grayscale(1) invert(1);
+        mix-blend-mode: screen;
+        opacity: 0.06;
+        pointer-events: none;
+      }
+      .mobile-menu ul {
+        list-style: none;
+        padding: 0 var(--sp-3);
+        width: 100%;
+        text-align: center;
+      }
+      .mobile-menu ul li {
+        margin: 0.4rem 0;
+      }
+      .mobile-menu ul li a {
+        display: block;
+        padding: 1.2rem 1rem;
+        color: var(--foam);
+        font-family: "Playfair Display", serif;
+        font-size: 2.1rem;
+        font-weight: 600;
+        border-radius: var(--radius-s);
+        transition:
+          background-color 0.3s var(--ease),
+          color 0.3s var(--ease);
+      }
+      .mobile-menu ul li a:hover,
+      .mobile-menu ul li a:active {
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--sky);
+      }
+      .mobile-menu ul li .btn {
+        background: var(--foam);
+        color: var(--navy);
+        margin-top: var(--sp-2);
+        font-family: "Poppins", sans-serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        padding: 1.2rem 2rem;
+        box-shadow: none;
+      }
+      .mobile-menu ul li .btn:hover {
+        background: var(--sky);
+        color: var(--navy);
+      }
+      body.menu-open .mobile-menu {
+        transform: translateX(0);
+        visibility: visible;
+        transition-delay: 0s;
+      }
+      /* blur everything behind the open menu (main content AND contact) */
+      body.menu-open #main,
+      body.menu-open #contact,
+      body.menu-open #bloom {
+        filter: blur(6px);
+      }
+      body.menu-open {
+        overflow: hidden;
+      }
+
+      /* ---- HEADER media ---- */
+      @media (min-width: 1025px) {
+        .mobile-menu {
+          display: none;
+        }
+      }
+      @media (max-width: 1024px) {
+        header {
+          padding: 1.2rem 0;
+        }
+        header nav {
+          height: 56px;
+          padding: 0 1.2rem;
+          border-radius: 13px;
+        }
+        .nav-toggle {
+          display: flex;
+          top: 18px;
+          right: calc(1.5rem + 1.2rem);
+        }
+        nav .nav-links,
+        nav > .btn {
+          display: none;
+        }
+      }
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 1.7rem;
+        }
+        .logo svg {
+          width: 32px;
+          height: 32px;
+        }
+      }
+      @media (max-width: 480px) {
+        header {
+          padding: 1rem 0;
+        }
+        header nav {
+          height: 52px;
+          padding: 0 1rem;
+        }
+        .nav-toggle {
+          top: 13px;
+          right: calc(1.5rem + 1rem);
+        }
+        .logo {
+          font-size: 1.5rem;
+          gap: 0.4rem;
+          white-space: normal;
+        }
+        .logo svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+      @media (max-width: 380px) {
+        .logo {
+          font-size: 1.4rem;
+        }
+        .mobile-menu ul li a {
+          font-size: 1.8rem;
+        }
+        header nav {
+          height: 46px;
+        }
+        .nav-toggle {
+          width: 38px;
+          height: 38px;
+          gap: 5px;
+          top: 13px;
+        }
+        .nav-toggle span {
+          width: 17px;
+        }
+        .nav-toggle.is-active span:nth-child(1) {
+          transform: translateY(7.5px) rotate(45deg);
+        }
+        .nav-toggle.is-active span:nth-child(3) {
+          transform: translateY(-7.5px) rotate(-45deg);
+        }
+      }
+
+      /* =====================================================
+         MAIN WRAPPER
+         ===================================================== */
+      #main {
+        transition: filter 0.5s var(--ease);
+        overflow: hidden;
+        overflow: clip;
+        position: relative;
+      }
+
+      /* =====================================================
+         SECTION 1 — HERO
+         ===================================================== */
+      #section1 {
+        height: 100vh;
+        width: 68vw;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+      #section1::before {
+        content: "";
+        position: absolute;
+        width: min(60vw, 640px);
+        height: min(60vw, 640px);
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--sky) 0%, transparent 70%);
+        opacity: 0.6;
+        z-index: -1;
+      }
+      #section1::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100vw;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          #dcf0f8 0%,
+          #edf7fb 55%,
+          var(--pearl) 100%
+        );
+        z-index: -2;
+      }
+      #section1 h1 {
+        font-size: clamp(3.6rem, 9vw, 8.5rem);
+        line-height: 0.98;
+        margin-bottom: 1.6rem;
+      }
+      #section1 p {
+        font-size: 1.7rem;
+        color: var(--muted);
+        max-width: 480px;
+      }
+      /* eyebrow + paragraph + chip ease in around the title */
+      .js #section1 .lines {
+        animation: fade-up 1s var(--ease) 0.1s both;
+      }
+      .js #section1 p {
+        animation: fade-up 1.1s var(--ease) 0.9s both;
+      }
+      .js #section1 .home-chip {
+        animation: fade-up 1.1s var(--ease) 1.2s backwards;
+      }
+
+      /* hero title: letters fly in (JS wraps each letter in a span) */
+      .js #hero-title:not(.is-ready) {
+        visibility: hidden;
+      }
+      #hero-title .word {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      #hero-title .char {
+        display: inline-block;
+        animation: char-in 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      @keyframes char-in {
+        from {
+          opacity: 0;
+          transform: translateY(var(--y, 60%)) rotate(var(--r, 0deg));
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* chip that links down to the home-services section */
+      .home-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-top: var(--sp-3);
+        padding: 0.8rem 1.6rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--sky);
+        color: var(--navy);
+        font-size: 1.3rem;
+        font-weight: 500;
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        transition:
+          transform 0.35s var(--ease),
+          border-color 0.35s var(--ease);
+      }
+      .home-chip:hover {
+        transform: translateY(-2px);
+        border-color: var(--ocean);
+      }
+      .home-chip svg {
+        width: 16px;
+        height: 16px;
+        color: var(--ocean);
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* hero-only decorative butterflies (built by JS) */
+      .butterflies {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .butterfly {
+        position: absolute;
+        width: 30px;
+        opacity: 0.85;
+        will-change: transform;
+        animation:
+          flutter-flap 1.6s ease-in-out infinite,
+          flutter-drift 9s ease-in-out infinite;
+      }
+      .butterfly .wing {
+        transform-origin: 17px 17px;
+        animation: wing-flap 0.5s ease-in-out infinite alternate;
+      }
+      .butterfly .wing.right {
+        animation-delay: 0.02s;
+      }
+      .b1 {
+        top: 14%;
+        left: 10%;
+      }
+      .b2 {
+        top: 68%;
+        left: 20%;
+        width: 22px;
+        animation-delay:
+          -2s,
+          -3s;
+      }
+      .b3 {
+        top: 24%;
+        right: 12%;
+        animation-delay:
+          -4s,
+          -1s;
+      }
+      .b4 {
+        top: 72%;
+        right: 20%;
+        width: 20px;
+        animation-delay:
+          -1s,
+          -6s;
+      }
+      .b5 {
+        top: 42%;
+        left: 4%;
+        width: 18px;
+        animation-delay:
+          -3s,
+          -4s;
+      }
+      .b6 {
+        top: 8%;
+        right: 32%;
+        width: 24px;
+        animation-delay:
+          -5s,
+          -2s;
+      }
+      .b7 {
+        top: 86%;
+        left: 42%;
+        width: 20px;
+        animation-delay:
+          -2.5s,
+          -7s;
+      }
+      .b8 {
+        top: 34%;
+        left: 32%;
+        width: 14px;
+        animation-delay:
+          -1.5s,
+          -5s;
+      }
+      .b9 {
+        top: 56%;
+        right: 6%;
+        width: 16px;
+        animation-delay:
+          -3.5s,
+          -2s;
+      }
+      .b10 {
+        top: 18%;
+        left: 54%;
+        width: 15px;
+        animation-delay:
+          -0.5s,
+          -8s;
+      }
+      .b11 {
+        top: 78%;
+        left: 8%;
+        width: 18px;
+        animation-delay:
+          -4.5s,
+          -3s;
+      }
+      .b12 {
+        top: 6%;
+        left: 24%;
+        width: 16px;
+        animation-delay:
+          -2s,
+          -6.5s;
+      }
+      .b13 {
+        top: 92%;
+        right: 38%;
+        width: 14px;
+        animation-delay:
+          -6s,
+          -1.2s;
+      }
+      @keyframes wing-flap {
+        0% {
+          transform: scaleX(1);
+        }
+        100% {
+          transform: scaleX(0.55);
+        }
+      }
+      @keyframes flutter-drift {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(20px, -30px) rotate(6deg);
+        }
+        50% {
+          transform: translate(-10px, -55px) rotate(-4deg);
+        }
+        75% {
+          transform: translate(-30px, -20px) rotate(3deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+      }
+      @keyframes flutter-flap {
+        0%,
+        100% {
+          margin-top: 0;
+        }
+        50% {
+          margin-top: -4px;
+        }
+      }
+
+      /* main hero butterfly (#bloom): fixed to the viewport and moved only by
+         GSAP (xPercent/yPercent -50 centre it on top/left 50%) */
+      #bloom {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        z-index: 5;
+        opacity: 0; /* GSAP fades it in once the hero title has landed */
+        pointer-events: none;
+        will-change: transform;
+        backface-visibility: hidden;
+        transition: filter 0.5s var(--ease);
+      }
+      .bloom-loop {
+        width: clamp(160px, 16vw, 260px);
+        filter: drop-shadow(4px 12px 14px rgba(11, 61, 92, 0.22));
+      }
+      .bloom-loop svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .bloom-loop .wing {
+        transform-origin: 120px 108px;
+        animation: wing-flap 0.42s ease-in-out infinite alternate;
+      }
+      .bloom-loop .wings-right .wing {
+        animation-delay: 0.02s;
+      }
+      .bloom-loop .wing.upper {
+        fill: var(--sky);
+      }
+      .bloom-loop .wing.lower {
+        fill: var(--azure);
+      }
+      .bloom-loop .antenna {
+        fill: none;
+        stroke: var(--navy);
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      .bloom-loop .body {
+        fill: var(--navy);
+      }
+
+      /* laptop: slightly bigger butterfly (about 15% larger than before) */
+      @media (min-width: 1025px) {
+        .bloom-loop {
+          width: clamp(185px, 18.4vw, 300px);
+        }
+      }
+
+      /* mobile: smaller butterfly (was 160px, now 105px) */
+      @media (max-width: 640px) {
+        .bloom-loop {
+          width: 105px;
+        }
+      }
+
+      /* ---- HERO media ---- */
+      @media (max-width: 768px) {
+        #section1 {
+          width: 88vw;
+        }
+        #section1::before {
+          width: min(85vw, 520px);
+          height: min(85vw, 520px);
+        }
+        #section1 p {
+          font-size: 1.55rem;
+          max-width: 90%;
+        }
+        .b9,
+        .b10,
+        .b11,
+        .b12,
+        .b13 {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        #section1 {
+          width: 92vw;
+          height: 87svh;
+        }
+        .lines {
+          font-size: 1.15rem;
+        }
+        .lines::before,
+        .lines::after {
+          width: 16px;
+        }
+        #section1 h1 {
+          font-size: clamp(3.2rem, 11vw, 5.2rem);
+        }
+        #section1 p {
+          font-size: 1.4rem;
+        }
+        .b6,
+        .b7,
+        .b8 {
+          display: none;
+        }
+        .butterfly {
+          width: 22px;
+        }
+        .home-chip {
+          font-size: 1.2rem;
+          padding: 0.7rem 1.3rem;
+        }
+      }
+      @media (max-width: 380px) {
+        #section1 h1 {
+          font-size: clamp(2.9rem, 12vw, 4.4rem);
+        }
+      }
+
+      /* =====================================================
+         REVEAL SYSTEM — one shared entrance for the whole page
+         [data-reveal]            fade + rise
+         [data-reveal="left|right|zoom"]  directional variants
+         [data-reveal="mask"]     headline slides up from behind a mask
+         [data-reveal="line"]     a rule that draws itself
+         [data-reveal="media"]    image wipe (Section 3)
+         JS adds .in-view on scroll-in and resets it on scroll-out, so
+         every section plays again on each visit.
+         ===================================================== */
+      .js [data-reveal] {
+        opacity: 0;
+        transform: translate3d(var(--rx, 0px), var(--ry, 40px), 0)
+          scale(var(--rs, 1));
+        transition:
+          opacity 0.9s var(--ease) var(--delay, 0s),
+          transform 1.1s var(--ease) var(--delay, 0s);
+        will-change: opacity, transform;
+      }
+      .js [data-reveal="left"] {
+        --rx: -60px;
+        --ry: 0px;
+      }
+      .js [data-reveal="right"] {
+        --rx: 60px;
+        --ry: 0px;
+      }
+      .js [data-reveal="zoom"] {
+        --rs: 0.94;
+        --ry: 30px;
+      }
+      .js [data-reveal].in-view {
+        opacity: 1;
+        transform: none;
+      }
+      .js [data-reveal="mask"],
+      .js [data-reveal="media"] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+      }
+      .js [data-reveal="mask"] {
+        overflow: hidden;
+        padding-bottom: 0.14em;
+      }
+      .js [data-reveal="mask"] > span {
+        display: block;
+        transform: translate3d(0, 110%, 0);
+        transition: transform 1.2s var(--ease) var(--delay, 0s);
+      }
+      .js [data-reveal="mask"].in-view > span {
+        transform: none;
+      }
+      .js [data-reveal="line"] {
+        opacity: 1;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 1.2s var(--ease) var(--delay, 0s);
+      }
+      /* instant, invisible reset when a section leaves the screen */
+      .rv-reset,
+      .rv-reset *,
+      .rv-reset *::before,
+      .rv-reset *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      /* =====================================================
+         SECTION 2 — TRUE ELEGANCE
+         ===================================================== */
+      #section2 {
+        min-height: 100vh;
+        padding-top: 4vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      #section2 .content-wrapper {
+        max-width: 520px;
+      }
+      #section2 .heading {
+        font-size: clamp(3rem, 5vw, 5.4rem);
+        margin-bottom: 1.4rem;
+      }
+      #section2 p {
+        color: var(--muted);
+        font-size: 1.6rem;
+        line-height: 1.75;
+      }
+      #section2 .btn {
+        margin-top: var(--sp-3);
+        display: none;
+      }
+      .feature-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--sp-3);
+        margin-top: 6vw;
+      }
+      .feature-box {
+        background: var(--foam);
+        border: 1px solid var(--sky);
+        padding: var(--sp-3);
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.5s var(--ease),
+          box-shadow 0.5s var(--ease),
+          border-color 0.5s var(--ease);
+      }
+      .feature-box:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lift);
+        border-color: var(--ocean);
+      }
+      .feature-name {
+        font-family: "Playfair Display", serif;
+        font-size: 2rem;
+        color: var(--navy);
+        margin-bottom: 0.8rem;
+      }
+      .feature-detail {
+        color: var(--muted);
+        font-size: 1.4rem;
+        line-height: 1.6;
+      }
+
+      /* ---- SECTION 2 media ---- */
+      @media (max-width: 1024px) {
+        .feature-wrapper {
+          grid-template-columns: 1fr;
+        }
+        #section2 .btn {
+          display: inline-flex;
+        }
+      }
+      @media (max-width: 480px) {
+        #section2 .btn {
+          display: flex;
+          width: fit-content;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .feature-box {
+          padding: 15px;
+        }
+        .feature-name {
+          margin-bottom: 0.5rem;
+        }
+      }
+
+      /* =====================================================
+         SECTION 3 — SIGNATURE RITUAL
+         ===================================================== */
+      #section3 {
+        min-height: 100vh;
+        padding: 3vw 0;
+        display: flex;
+        flex-direction: column;
+      }
+      #section3 .heading {
+        font-size: clamp(3rem, 9vw, 10rem);
+        text-align: center;
+        text-wrap: balance;
+        margin-bottom: 3vw;
+      }
+      #section3 .content-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp-4);
+        align-items: center;
+      }
+      #section3 .media {
+        flex: 1 1 440px;
+        max-width: 500px;
+      }
+      #section3 .content {
+        flex: 1 1 380px;
+        max-width: 500px;
+        margin-left: auto;
+      }
+      #section3 .content p {
+        margin-top: 1.2rem;
+        color: var(--muted);
+        font-size: 1.55rem;
+        line-height: 1.7;
+      }
+
+      /* image: frame draws in, photo wipes open from a slight zoom, then
+         the whole frame drifts gently */
+      .media-frame {
+        position: relative;
+        isolation: isolate;
+        padding: 0 1.8rem 1.8rem 0;
+      }
+      .media-frame::before {
+        content: "";
+        position: absolute;
+        inset: 1.8rem 0 0 1.8rem;
+        border: 2px solid var(--azure);
+        border-radius: var(--radius-m);
+        z-index: -1;
+      }
+      .media-ring {
+        position: absolute;
+        top: -2.4rem;
+        right: -0.6rem;
+        width: 9rem;
+        height: 9rem;
+        border: 2px dashed var(--azure);
+        border-radius: 50%;
+        z-index: -1;
+        animation: spin 26s linear infinite;
+      }
+      .media-blob {
+        position: absolute;
+        left: -1rem;
+        bottom: -1rem;
+        width: 15rem;
+        height: 15rem;
+        background: radial-gradient(circle, var(--sky), transparent 70%);
+        z-index: -2;
+      }
+      .media-card {
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow-lift);
+      }
+      .media-img {
+        overflow: hidden;
+        border-radius: var(--radius-m);
+      }
+      .media-img img {
+        width: 100%;
+        height: auto;
+      }
+      .js [data-reveal="media"] .media-frame::before,
+      .js [data-reveal="media"] .media-ring,
+      .js [data-reveal="media"] .media-blob {
+        opacity: 0;
+        transition:
+          opacity 1s var(--ease) 0.5s,
+          transform 1.2s var(--ease) 0.5s;
+      }
+      .js [data-reveal="media"] .media-frame::before {
+        transform: translate(-1.2rem, -1.2rem);
+      }
+      .js [data-reveal="media"] .media-card {
+        box-shadow: 0 0 0 rgba(11, 61, 92, 0);
+        transition: box-shadow 1.4s var(--ease) 0.7s;
+      }
+      .js [data-reveal="media"] .media-img {
+        clip-path: inset(100% 0 0 0 round var(--radius-m));
+        transition: clip-path 1.4s var(--ease);
+      }
+      .js [data-reveal="media"] .media-img img {
+        transform: scale(1.3);
+        transition: transform 2s var(--ease);
+      }
+      .js [data-reveal="media"].in-view .media-frame::before {
+        opacity: 1;
+        transform: none;
+      }
+      .js [data-reveal="media"].in-view .media-ring,
+      .js [data-reveal="media"].in-view .media-blob {
+        opacity: 0.85;
+      }
+      .js [data-reveal="media"].in-view .media-card {
+        box-shadow: var(--shadow-lift);
+      }
+      .js [data-reveal="media"].in-view .media-img {
+        clip-path: inset(0 0 0 0 round var(--radius-m));
+      }
+      .js [data-reveal="media"].in-view .media-img img {
+        transform: scale(1);
+      }
+      .js [data-reveal="media"].in-view .media-frame {
+        animation: float 8s ease-in-out 2s infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2.4rem;
+      }
+      .steps li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.8rem 1.6rem 0.8rem 0.8rem;
+        border-radius: var(--radius-pill);
+        background: var(--foam);
+        border: 1px solid var(--sky);
+        box-shadow: var(--shadow-soft);
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: var(--navy);
+        transition:
+          transform 0.45s var(--ease),
+          border-color 0.45s var(--ease),
+          box-shadow 0.45s var(--ease);
+      }
+      .steps li b {
+        display: grid;
+        place-items: center;
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 50%;
+        background: var(--sky);
+        color: var(--navy);
+        font-size: 1.1rem;
+        transition:
+          background-color 0.4s var(--ease),
+          color 0.4s var(--ease);
+      }
+      .steps li:hover {
+        transform: translateY(-3px);
+        border-color: var(--ocean);
+        box-shadow: var(--shadow-lift);
+      }
+      .steps li:hover b {
+        background: var(--ocean);
+        color: var(--foam);
+      }
+
+      /* ---- SECTION 3 media ---- */
+      @media (max-width: 1024px) {
+        #section3 .content {
+          margin-left: 0;
+        }
+      }
+      @media (max-width: 768px) {
+        #section3 .media {
+          margin: 0 auto;
+        }
+        #section3 .content-wrapper {
+          justify-content: center;
+        }
+        #section3 .content {
+          max-width: 700px;
+        }
+      }
+      @media (max-width: 480px) {
+        #section3 {
+          padding: 5vw 0;
+        }
+      }
+
+      /* =====================================================
+         SERVICES — IMAGE SLIDER (Swiper)
+         Hover: a themed action bar rises over the bottom edge of the photo
+         and the title card drops below it.
+         ===================================================== */
+      #services {
+        padding: 6vw 0 4vw;
+        text-align: center;
+      }
+      #services .heading {
+        font-size: clamp(3rem, 5vw, 5.4rem);
+        margin-bottom: 1.2rem;
+      }
+      .svc-subtitle {
+        color: var(--muted);
+        font-size: 1.5rem;
+        line-height: 1.7;
+        max-width: 560px;
+        margin: 0 auto var(--sp-3);
+      }
+      .services-swiper {
+        --swiper-theme-color: var(--ocean);
+        --bar: 5.6rem;
+        padding: 2.4rem 1.2rem 8.4rem;
+        text-align: center;
+      }
+      .services-swiper .swiper-slide {
+        height: auto;
+      }
+      .svc-box {
+        position: relative;
+      }
+      .svc-image {
+        position: relative;
+        border-radius: var(--radius-m);
+        background: var(--foam);
+        box-shadow: var(--shadow-soft);
+      }
+      .svc-pic {
+        overflow: hidden;
+        border-radius: var(--radius-m);
+      }
+      .svc-pic img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 1s var(--ease);
+      }
+      .svc-actions {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(var(--bar) / -2);
+        height: var(--bar);
+        display: flex;
+        z-index: 2;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--ocean), var(--navy));
+        box-shadow: var(--shadow-lift);
+        opacity: 0;
+        visibility: hidden;
+        transform: translate3d(0, 1.4rem, 0);
+        transition:
+          opacity 0.45s var(--ease),
+          transform 0.6s var(--ease),
+          visibility 0s linear 0.45s;
+      }
+      .svc-btn {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0 0.4rem;
+        color: var(--foam);
+        font-size: 1.1rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-align: center;
+        transition:
+          background-color 0.35s var(--ease),
+          color 0.35s var(--ease);
+      }
+      .svc-btn + .svc-btn {
+        border-left: 1px solid rgba(255, 255, 255, 0.22);
+      }
+      .svc-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.45s var(--ease);
+      }
+      .svc-btn:hover,
+      .svc-btn:focus-visible {
+        background: var(--foam);
+        color: var(--ocean);
+      }
+      .svc-btn:hover svg {
+        transform: translateY(-2px) scale(1.12);
+      }
+      .svc-info {
+        margin-top: 0.6rem;
+        padding: 1.2rem 1.4rem 1.4rem;
+        border-bottom-left-radius: var(--radius-m);
+        border-bottom-right-radius: var(--radius-m);
+        transition:
+          transform 0.6s var(--ease),
+          box-shadow 0.6s var(--ease),
+          background-color 0.6s var(--ease);
+      }
+      .svc-info h3 {
+        font-size: 2.1rem;
+        margin-bottom: 0.6rem;
+        transition: color 0.4s var(--ease);
+      }
+      .svc-info p {
+        font-size: 1.4rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .services-swiper .swiper-pagination {
+        bottom: 1.6rem;
+      }
+      .services-swiper .swiper-pagination-bullet {
+        width: 10px;
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background: var(--sky);
+        opacity: 1;
+        transition:
+          width 0.4s var(--ease),
+          background-color 0.3s var(--ease);
+      }
+      .services-swiper .swiper-pagination-bullet-active {
+        width: 28px;
+        background: var(--ocean);
+      }
+
+      /* ---- SERVICES media ---- */
+      /* mouse + keyboard */
+      @media (hover: hover) {
+        .svc-box:is(:hover, :focus-within) .svc-actions {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          transition-delay: 0s;
+        }
+        .svc-box:is(:hover, :focus-within) .svc-info {
+          transform: translate3d(0, calc(var(--bar) / 2 - 0.5rem), 0);
+          background: var(--foam);
+          box-shadow: var(--shadow-lift);
+        }
+        .svc-box:is(:hover, :focus-within) .svc-info h3 {
+          color: var(--ocean);
+        }
+        .svc-box:is(:hover, :focus-within) .svc-pic img {
+          transform: scale(1.08);
+        }
+      }
+      /* touch: same animated bar, shown on the touched / active slide
+         (JS toggles .is-active) */
+      @media (hover: none) {
+        .svc-box.is-active .svc-actions {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          transition-delay: 0s;
+        }
+        .svc-box.is-active .svc-info {
+          transform: translate3d(0, calc(var(--bar) / 2 - 0.5rem), 0);
+          background: var(--foam);
+          box-shadow: var(--shadow-lift);
+        }
+        .svc-box.is-active .svc-info h3 {
+          color: var(--ocean);
+        }
+        .svc-box.is-active .svc-pic img {
+          transform: scale(1.08);
+        }
+      }
+      @media (max-width: 480px) {
+        .svc-pic img {
+          height: 240px;
+        }
+      }
+
+      /* =====================================================
+         SECTION 4 — OUR WORK (scattered polaroid collage)
+         Same layout on every screen: the stage keeps a fixed ratio and
+         everything inside is sized in % / cqw. The collage sits on its
+         own soft "board" so it never blends into the title.
+         ===================================================== */
+      #section4 {
+        padding: 6vw 0 4vw;
+        text-align: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .work-head {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--sp-2);
+        text-align: left;
+        padding-bottom: 2.4rem;
+        margin-bottom: 3.2rem;
+      }
+      .work-head::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          rgba(191, 230, 242, 0.8),
+          transparent 70%
+        );
+      }
+      .work-title .lines {
+        margin-bottom: 1rem;
+      }
+      .work-title .lines::after,
+      .work-title .lines::before {
+        width: 90px;
+      }
+      #section4 .heading {
+        font-size: clamp(3.2rem, 6.5vw, 6.4rem);
+        line-height: 1;
+        margin: 0;
+      }
+      #section4 .heading em {
+        font-style: italic;
+        font-weight: 600;
+        background: linear-gradient(90deg, var(--ocean), var(--azure));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: var(--ocean); /* fallback */
+      }
+      .work-title .rule {
+        width: 9rem;
+        height: 3px;
+        margin-top: 1.6rem;
+      }
+      .work-head .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .work-board {
+        position: relative;
+        padding: clamp(0.6rem, 2.5vw, 3rem);
+        border-radius: 32px;
+        /* just a soft, edgeless wash of sky behind the photos */
+        background: radial-gradient(
+          ellipse at 50% 45%,
+          rgba(191, 230, 242, 0.42),
+          rgba(191, 230, 242, 0) 72%
+        );
+      }
+      .work-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1200 / 1300;
+        container-type: inline-size;
+      }
+      .work-stage img {
+        position: absolute;
+        object-fit: cover;
+        border: 10px solid var(--foam);
+        border: clamp(4px, 0.83cqw, 10px) solid var(--foam);
+        border-radius: 6px;
+        border-radius: clamp(3px, 0.5cqw, 6px);
+        box-shadow: var(--shadow-lift);
+        transform: rotate(var(--r, 0deg));
+        transition:
+          box-shadow 0.4s var(--ease),
+          z-index 0s;
+      }
+      .work-stage img:hover {
+        box-shadow:
+          var(--shadow-lift),
+          0 0 0 3px var(--sky);
+        z-index: 20;
+      }
+      .work-stage .img1 {
+        width: 27%;
+        height: 30.69%;
+        top: 0;
+        left: 2%;
+        --r: -8deg;
+        --i: 0;
+      }
+      .work-stage .img2 {
+        width: 31.67%;
+        height: 47.69%;
+        top: 0.77%;
+        right: 2%;
+        --r: 4deg;
+        --i: 1;
+      }
+      .work-stage .img3 {
+        width: 25%;
+        height: 23.08%;
+        top: 23.08%;
+        left: 22%;
+        --r: 6deg;
+        --i: 2;
+      }
+      .work-stage .img4 {
+        width: 23.33%;
+        height: 24.62%;
+        top: 50.77%;
+        left: 4%;
+        --r: 9deg;
+        --i: 3;
+      }
+      .work-stage .img5 {
+        width: 40%;
+        height: 40.18%;
+        top: 52.31%;
+        left: 38%;
+        --r: -6deg;
+        --i: 4;
+      }
+      .work-stage .img6 {
+        width: 20.83%;
+        height: 19.23%;
+        top: 77.69%;
+        left: 14%;
+        --r: -10deg;
+        --i: 5;
+      }
+      .work-stage .img7 {
+        width: 21.67%;
+        height: 23.08%;
+        top: 73.08%;
+        right: 6%;
+        --r: 8deg;
+        --i: 6;
+      }
+
+      /* photos pop in one after another each time the collage scrolls in */
+      @keyframes photo-pop {
+        from {
+          opacity: 0;
+          transform: rotate(var(--r, 0deg)) scale(0);
+        }
+        to {
+          opacity: 1;
+          transform: rotate(var(--r, 0deg)) scale(1);
+        }
+      }
+      .js .work-stage:not(.in-view) img {
+        opacity: 0;
+      }
+      .js .work-stage.in-view img {
+        animation: photo-pop 0.9s var(--ease) both;
+        animation-delay: calc(var(--i, 0) * 0.11s);
+      }
+
+      /* ---- SECTION 4 media ---- */
+      @media (max-width: 768px) {
+        .work-title .lines::after,
+        .work-title .lines::before {
+          width: 60px;
+        }
+      }
+      /* phones: taller stage + bigger photos, same collage look */
+      @media (max-width: 640px) {
+        .work-stage {
+          aspect-ratio: 100 / 185;
+        }
+        .work-stage img {
+          border-width: clamp(4px, 1.8cqw, 8px);
+        }
+        .work-stage .img1 {
+          width: 46%;
+          height: 29.2%;
+          top: 0;
+          left: 1%;
+        }
+        .work-stage .img2 {
+          width: 50%;
+          height: 42.2%;
+          top: 1.6%;
+          right: 1%;
+        }
+        .work-stage .img3 {
+          width: 44%;
+          height: 23.8%;
+          top: 27%;
+          left: 22%;
+        }
+        .work-stage .img4 {
+          width: 38%;
+          height: 23.9%;
+          top: 53%;
+          left: 2%;
+        }
+        .work-stage .img5 {
+          width: 50%;
+          height: 27.8%;
+          top: 56.2%;
+          left: 38%;
+        }
+        .work-stage .img6 {
+          width: 38%;
+          height: 18.4%;
+          top: 80%;
+          left: 8%;
+        }
+        .work-stage .img7 {
+          width: 40%;
+          height: 23.8%;
+          top: 75.7%;
+          right: 4%;
+        }
+      }
+      @media (max-width: 480px) {
+        .work-head .btn {
+          padding: 1rem 1.6rem;
+          font-size: 1.2rem;
+        }
+        .work-title .lines {
+          font-size: 1rem;
+          letter-spacing: 0.14em;
+        }
+        .work-title .lines::after,
+        .work-title .lines::before {
+          width: 32px;
+        }
+        .work-title .rule {
+          width: 6rem;
+          margin-top: 1.2rem;
+        }
+      }
+      @media (max-width: 380px) {
+        .work-title .lines::after,
+        .work-title .lines::before {
+          width: 26px;
+        }
+      }
+
+      /* =====================================================
+         SECTION 5 — SIGNATURE PACKAGES + 25% OFF BANNER
+         ===================================================== */
+      #section5 {
+        padding: 6vw 0 4vw;
+        text-align: center;
+      }
+      #section5 .heading {
+        font-size: clamp(3rem, 5vw, 5.4rem);
+        margin-bottom: 1.2rem;
+      }
+      .packages-subheading {
+        font-size: 1.5rem;
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 560px;
+        margin: 0 auto 4vw;
+      }
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--sp-3);
+        align-items: stretch;
+      }
+      /* each tier is tinted; the butterfly pattern is turned grayscale and
+         multiplied over that tint so it picks up the tier's shade */
+      .package-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--tint, var(--seafoam));
+        border: 1px solid var(--sky);
+        border-radius: var(--radius-m);
+        padding: var(--sp-3) var(--sp-2);
+        box-shadow: var(--shadow-soft);
+        text-align: center;
+        transition:
+          transform 0.4s var(--ease),
+          box-shadow 0.4s var(--ease);
+      }
+      .package-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lift);
+      }
+      .package-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url("./images/butterfly-pattern.webp") var(--pos, center) /
+          360px auto;
+        filter: grayscale(1);
+        mix-blend-mode: multiply;
+        opacity: 0.08;
+        pointer-events: none;
+      }
+      .bronze-tier {
+        --tint: #f4e1d0;
+        --pos: 0 0;
+        --tier: #b87a4b;
+        border-top: 5px solid #c98a5b;
+      }
+      .silver-tier {
+        --tint: #e8edf2;
+        --pos: 180px 90px;
+        --tier: #8d9fae;
+        border-top: 5px solid #a7b6c2;
+      }
+      .gold-tier {
+        --tint: #f8eec9;
+        --pos: 90px 200px;
+        --tier: #c9a13f;
+        border-top: 5px solid #d9b45a;
+      }
+      .package-title {
+        font-size: 2.1rem;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      /* tier divider: centred line + diamond ornament in the tier's colour;
+         the line draws itself when the card reveals */
+      .package-card .rule {
+        position: relative;
+        width: 15rem;
+        height: 1.2rem;
+        margin: 0 auto var(--sp-2);
+        border-radius: 0;
+        background:
+          linear-gradient(90deg, transparent, var(--tier)) left center / 40%
+            1.5px no-repeat,
+          linear-gradient(270deg, transparent, var(--tier)) right center / 40%
+            1.5px no-repeat;
+      }
+      .package-card .rule::before,
+      .package-card .rule::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      .package-card .rule::before {
+        width: 0.8rem;
+        height: 0.8rem;
+        background: var(--tier);
+      }
+      .package-card .rule::after {
+        width: 1.6rem;
+        height: 1.6rem;
+        border: 1.5px solid var(--tier);
+        opacity: 0.6;
+      }
+      .js .package-card .rule {
+        transform: scaleX(0);
+        transition: transform 1.1s var(--ease) 0.5s;
+      }
+      .js .package-card.in-view .rule {
+        transform: none;
+      }
+      .package-items-list {
+        list-style: none;
+        font-size: 1.4rem;
+        color: var(--ink);
+        line-height: 2.1;
+        margin-bottom: var(--sp-2);
+      }
+      .package-items-list li {
+        border-bottom: 1px dashed var(--sky);
+        padding: 0.4rem 0;
+      }
+      .package-items-list li:last-child {
+        border-bottom: none;
+      }
+      .price-container {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 1.5rem;
+        margin-top: auto;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--sky);
+      }
+      .old-price {
+        font-size: 1.6rem;
+        color: #9aa9b1;
+        text-decoration: line-through;
+      }
+      .new-price {
+        font-size: 2.4rem;
+        color: var(--ocean);
+        font-weight: 700;
+      }
+
+      /* 25% off banner */
+      #discount-banner {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-4);
+        padding: var(--sp-5) var(--sp-4);
+        margin-top: 5vw;
+        color: var(--foam);
+        text-align: left;
+        border-radius: var(--radius-m);
+        background:
+          radial-gradient(
+            circle at 12% 20%,
+            rgba(145, 214, 240, 0.28),
+            transparent 45%
+          ),
+          linear-gradient(120deg, var(--navy), var(--ocean));
+        box-shadow: var(--shadow-lift);
+      }
+      .discount-badge {
+        position: relative;
+        background: var(--foam);
+        color: var(--navy);
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: var(--shadow-lift);
+        border: 2px solid var(--sky);
+        outline: 5px solid rgba(255, 255, 255, 0.35);
+        flex-shrink: 0;
+      }
+      .discount-badge::after {
+        content: "";
+        position: absolute;
+        inset: -1.4rem;
+        border: 2px dashed rgba(255, 255, 255, 0.45);
+        border-radius: 50%;
+        animation: spin 24s linear infinite;
+      }
+      .badge-number {
+        font-family: "Playfair Display", serif;
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .badge-text {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+      }
+      .banner-content {
+        flex: 1 1 280px;
+      }
+      .banner-tag {
+        display: inline-block;
+        padding: 0.5rem 1.4rem;
+        margin-bottom: 1.2rem;
+        border-radius: var(--radius-pill);
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--sky);
+      }
+      .banner-content h2 {
+        font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+        line-height: 1.15;
+        color: var(--foam);
+        margin-bottom: 0.8rem;
+      }
+      .banner-content h2 em {
+        font-style: italic;
+        color: var(--sky);
+      }
+      .banner-content p {
+        font-size: 1.4rem;
+        line-height: 1.6;
+        opacity: 0.9;
+        max-width: 44rem;
+      }
+      .book-btn {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        gap: 1.4rem;
+        padding: 0.7rem 0.7rem 0.7rem 2.6rem;
+        color: var(--navy);
+        background: var(--foam);
+        font-size: 1.3rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: var(--radius-pill);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+        transition:
+          transform 0.35s var(--ease),
+          box-shadow 0.35s var(--ease);
+      }
+      /* light sweep across the button on hover */
+      .book-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -60%;
+        width: 40%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(20, 108, 148, 0.18),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: left 0.8s var(--ease);
+      }
+      .book-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+      }
+      .book-btn:hover::after {
+        left: 120%;
+      }
+      /* WhatsApp glyph, in the site's ocean gradient (no green) */
+      .book-btn .wa-icon {
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--ocean), var(--navy));
+        color: var(--foam);
+        flex-shrink: 0;
+        animation: wa-ping 2.8s ease-out infinite;
+        transition: transform 0.35s var(--ease);
+      }
+      .book-btn:hover .wa-icon {
+        transform: rotate(-12deg) scale(1.08);
+      }
+      .book-btn .wa-icon svg {
+        width: 22px;
+        height: 22px;
+        fill: currentColor;
+      }
+      @keyframes wa-ping {
+        0% {
+          box-shadow: 0 0 0 0 rgba(20, 108, 148, 0.45);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 1.2rem rgba(20, 108, 148, 0);
+        }
+      }
+
+      /* ---- SECTION 5 media ---- */
+      @media (max-width: 1024px) {
+        .packages-grid {
+          grid-template-columns: 1fr;
+          max-width: 520px;
+          margin: 0 auto;
+        }
+      }
+      /* phones: the 25% card becomes a tidy vertical card (~340px wide,
+         ~430-450px tall): badge, heading, text, button */
+      @media (max-width: 640px) {
+        #discount-banner {
+          flex-direction: column;
+          flex-wrap: nowrap;
+          align-items: center;
+          justify-content: center;
+          gap: 2.6rem;
+          width: 100%;
+          max-width: 520px;
+          margin: 6vw auto 0;
+          padding: 4.4rem clamp(2.2rem, 6vw, 4rem) 3.2rem;
+          text-align: center;
+        }
+        .discount-badge {
+          width: 124px;
+          height: 124px;
+          margin-top: 0.4rem;
+        }
+        .discount-badge::after {
+          inset: -10px;
+        }
+        .badge-number {
+          font-size: 3.4rem;
+        }
+        .badge-text {
+          font-size: 1.3rem;
+        }
+        /* flex: 1 1 280px would make this 280px TALL in a column */
+        .banner-content {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+        .banner-tag {
+          display: none;
+        }
+        .banner-content h2 {
+          font-size: clamp(2.4rem, 7vw, 2.9rem);
+          margin-bottom: 1rem;
+        }
+        .banner-content p {
+          max-width: none;
+          margin: 0 auto;
+          font-size: 1.4rem;
+        }
+        .book-btn {
+          width: 100%;
+          max-width: 36rem;
+          margin-inline: auto;
+          justify-content: space-between;
+          font-size: 1.2rem;
+          padding-left: 2.2rem;
+        }
+      }
+
+      /* =====================================================
+         HOME SERVICES — "We come to you" (Hyderabad)
+         ===================================================== */
+      #home-service {
+        padding: 4vw 0 6vw;
+      }
+      .home-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: var(--sp-5);
+        align-items: center;
+        padding: var(--sp-5);
+        background: var(--seafoam);
+        border: 1px solid var(--sky);
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow-soft);
+      }
+      #home-service .heading {
+        font-size: clamp(3rem, 5vw, 5.4rem);
+        line-height: 1.05;
+        margin: 0 0 2rem;
+      }
+      #home-service .heading em {
+        font-style: italic;
+        font-weight: 600;
+        background: linear-gradient(90deg, var(--ocean), var(--azure));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: var(--ocean); /* fallback */
+      }
+      .home-copy p {
+        font-size: 1.55rem;
+        line-height: 1.7;
+        color: var(--muted);
+        max-width: 46rem;
+        margin-bottom: var(--sp-3);
+      }
+      .home-list {
+        list-style: none;
+        display: grid;
+        gap: var(--sp-2);
+      }
+      .home-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.4rem;
+        padding: var(--sp-2);
+        background: var(--foam);
+        border: 1px solid var(--sky);
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow-soft);
+        transition:
+          transform 0.45s var(--ease),
+          box-shadow 0.45s var(--ease),
+          border-color 0.45s var(--ease);
+      }
+      .home-list li:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+        border-color: var(--ocean);
+      }
+      .home-ico {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 4.4rem;
+        height: 4.4rem;
+        border-radius: 50%;
+        background: var(--sky);
+        color: var(--navy);
+        transition:
+          background-color 0.4s var(--ease),
+          color 0.4s var(--ease);
+      }
+      .home-list li:hover .home-ico {
+        background: var(--ocean);
+        color: var(--foam);
+      }
+      .home-ico svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .home-list h3 {
+        font-size: 1.9rem;
+        margin-bottom: 0.3rem;
+      }
+      .home-list p {
+        font-size: 1.35rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* ---- HOME SERVICES media ---- */
+      @media (max-width: 1024px) {
+        .home-card {
+          grid-template-columns: 1fr;
+          gap: var(--sp-4);
+          padding: var(--sp-4) var(--sp-3);
+        }
+      }
+      @media (max-width: 480px) {
+        .home-card {
+          padding: var(--sp-3) var(--sp-2);
+        }
+      }
+
+      /* =====================================================
+         CONTACT — blue header band + overlapping card:
+         message form (opens WhatsApp) on the left, contact panel on the right
+         ===================================================== */
+      #contact {
+        position: relative;
+        margin-top: 2vw;
+        padding-bottom: 1rem;
+        transition: filter 0.5s var(--ease);
+      }
+      .contact-band {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 8vw 0 15rem;
+        color: var(--foam);
+        text-align: center;
+        border-radius: 40px 40px 0 0;
+        background:
+          radial-gradient(
+            circle at 50% -10%,
+            rgba(145, 214, 240, 0.28),
+            transparent 55%
+          ),
+          linear-gradient(170deg, var(--ocean) 0%, var(--navy) 100%);
+      }
+      /* the brand butterfly pattern, barely there */
+      .contact-band::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url("./images/butterfly-pattern.webp") 0 0 / 340px auto;
+        filter: grayscale(1) invert(1);
+        mix-blend-mode: screen;
+        opacity: 0.06;
+        pointer-events: none;
+      }
+      .contact-head {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .contact-leaf {
+        display: block;
+        width: 50px;
+        height: 30px;
+        position: relative;
+        top: 13px;
+        left: 60px;
+        margin: 0 auto 1.6rem;
+        border-radius: 25px 0 25px 0;
+        background: linear-gradient(
+          -140deg,
+          var(--foam),
+          rgba(191, 230, 242, 0.2)
+        );
+        box-shadow: 0 4px 14px rgba(5, 30, 48, 0.25);
+      }
+      .contact-head .lines {
+        color: var(--sky);
+        margin-bottom: 1rem;
+      }
+      #contact .lines::before,
+      #contact .lines::after {
+        background: var(--sky);
+      }
+      .contact-head .heading {
+        font-size: clamp(3rem, 5vw, 5.4rem);
+        line-height: 1.05;
+        color: var(--foam);
+      }
+      .contact-head .heading em {
+        font-style: italic;
+        font-weight: 600;
+        color: var(--sky);
+      }
+      .contact-intro {
+        max-width: 52rem;
+        margin: 1.8rem auto 0;
+        font-size: 1.55rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .contact-wrap {
+        width: 90%;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .contact-card {
+        position: relative;
+        z-index: 2;
+        margin-top: -11rem;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: var(--sp-3);
+        padding: var(--sp-2);
+        background: var(--foam);
+        border: 1px solid var(--sky);
+        border-radius: 28px;
+        box-shadow: 0 30px 70px rgba(11, 61, 92, 0.2);
+      }
+
+      /* ---- form ---- */
+      .contact-form {
+        padding: var(--sp-4);
+        border-radius: var(--radius-m);
+        background: radial-gradient(
+          circle at 0 0,
+          rgba(191, 230, 242, 0.45),
+          transparent 55%
+        );
+      }
+      .contact-form h3 {
+        font-size: 2.6rem;
+        margin-bottom: 0.6rem;
+      }
+      .cf-sub {
+        font-size: 1.4rem;
+        line-height: 1.6;
+        color: var(--muted);
+        margin-bottom: var(--sp-3);
+      }
+      .cf-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6rem;
+      }
+      .cf-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .cf-field--full {
+        grid-column: 1 / -1;
+      }
+      .cf-field label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--navy);
+      }
+      .cf-field input,
+      .cf-field select,
+      .cf-field textarea {
+        width: 100%;
+        font: inherit;
+        /* 16px minimum keeps iOS from zooming the page on focus */
+        font-size: max(16px, 1.5rem);
+        color: var(--ink);
+        background: var(--seafoam);
+        border: 1px solid transparent;
+        border-bottom: 1.5px solid var(--sky);
+        border-radius: var(--radius-s);
+        padding: 1.3rem 1.4rem;
+        outline: 0;
+        transition:
+          background-color 0.3s var(--ease),
+          border-color 0.3s var(--ease),
+          box-shadow 0.3s var(--ease);
+      }
+      .cf-field select {
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 4rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23146c94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1.4rem center;
+        background-size: 18px;
+      }
+      .cf-field textarea {
+        min-height: 12rem;
+        resize: vertical;
+      }
+      .cf-field input::placeholder,
+      .cf-field textarea::placeholder {
+        color: #8fa2ae;
+      }
+      .cf-field input:focus,
+      .cf-field select:focus,
+      .cf-field textarea:focus {
+        background-color: var(--foam);
+        border-color: var(--ocean);
+        box-shadow: 0 0 0 4px rgba(79, 168, 216, 0.18);
+      }
+      .cf-error {
+        display: none;
+        font-size: 1.2rem;
+        color: #c0392b;
+      }
+      .cf-field.invalid input {
+        border-color: #c0392b;
+        background-color: #fdf4f3;
+      }
+      .cf-field.invalid .cf-error {
+        display: block;
+      }
+      .cf-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.4rem 2rem;
+        margin-top: var(--sp-3);
+      }
+      .cf-submit {
+        border: 0;
+        font-family: inherit;
+      }
+      .cf-submit svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cf-hint {
+        flex: 1 1 18rem;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      /* ---- contact panel ---- */
+      .contact-info {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-3);
+        padding: var(--sp-4);
+        color: var(--foam);
+        border-radius: var(--radius-m);
+        background: linear-gradient(160deg, var(--ocean), var(--navy));
+      }
+      .contact-info::before,
+      .contact-info::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .contact-info::before {
+        width: 26rem;
+        height: 26rem;
+        top: -9rem;
+        right: -9rem;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .contact-info::after {
+        width: 18rem;
+        height: 18rem;
+        bottom: -6rem;
+        left: -6rem;
+        background: rgba(145, 214, 240, 0.12);
+      }
+      .contact-info h3 {
+        font-size: 2.4rem;
+        color: var(--foam);
+        margin-bottom: 0.6rem;
+      }
+      .ci-sub {
+        font-size: 1.4rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.75);
+      }
+      .ci-list {
+        list-style: none;
+        display: grid;
+        gap: 1.8rem;
+      }
+      .ci-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.4rem;
+        font-size: 1.45rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.88);
+        overflow-wrap: anywhere;
+      }
+      .ci-ico {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .ci-ico svg,
+      .social-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ci-item strong {
+        display: block;
+        margin-bottom: 0.2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--sky);
+      }
+      /* links get a thin underline that draws in on hover */
+      .ci-item a {
+        background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+          no-repeat;
+        transition:
+          background-size 0.4s var(--ease),
+          color 0.3s var(--ease);
+      }
+      .ci-item a:hover {
+        color: var(--foam);
+        background-size: 100% 1px;
+      }
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: auto;
+      }
+      .social-icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: var(--foam);
+        transition:
+          transform 0.35s var(--ease),
+          background-color 0.35s var(--ease),
+          color 0.35s var(--ease);
+      }
+      .social-icon:hover {
+        transform: translateY(-3px);
+        background: var(--foam);
+        color: var(--ocean);
+      }
+
+      /* ---- bottom bar ---- */
+      .contact-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1.2rem 2.4rem;
+        padding-top: 2rem;
+        font-size: 1.25rem;
+        color: var(--muted);
+      }
+      .foot-links {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 2.4rem;
+      }
+      .foot-links a {
+        transition: color 0.3s var(--ease);
+      }
+      .foot-links a:hover {
+        color: var(--ocean);
+      }
+
+      /* ---- CONTACT media ---- */
+      @media (max-width: 1024px) {
+        .contact-form,
+        .contact-info {
+          padding: var(--sp-3);
+        }
+      }
+      @media (max-width: 768px) {
+        .contact-card {
+          grid-template-columns: 1fr;
+          margin-top: -9rem;
+        }
+      }
+      @media (max-width: 640px) {
+        .contact-band {
+          border-radius: 28px 28px 0 0;
+        }
+        .cf-grid {
+          grid-template-columns: 1fr;
+        }
+        /* leave room so the floating chat button never covers the footer */
+        #contact {
+          padding-bottom: 9rem;
+        }
+        .contact-foot {
+          flex-direction: column-reverse;
+          justify-content: center;
+          text-align: center;
+        }
+        .foot-links {
+          justify-content: center;
+        }
+      }
+      @media (max-width: 480px) {
+        .contact-band {
+          padding-bottom: 12rem;
+        }
+        .contact-card {
+          margin-top: -8rem;
+          padding: 1rem;
+          border-radius: 22px;
+        }
+        .contact-form,
+        .contact-info {
+          padding: var(--sp-3) var(--sp-2);
+        }
+        .contact-intro {
+          font-size: 1.65rem;
+        }
+        .cf-sub,
+        .ci-sub,
+        .cf-hint {
+          font-size: 1.5rem;
+        }
+        .cf-field label,
+        .ci-item strong {
+          font-size: 1.2rem;
+        }
+        .ci-item {
+          font-size: 1.65rem;
+        }
+        .cf-error {
+          font-size: 1.4rem;
+        }
+        .contact-foot {
+          font-size: 1.4rem;
+        }
+      }
+
+      /* =====================================================
+         CONTACT — smaller on laptop (1025px and up)
+         ===================================================== */
+      @media (min-width: 1025px) {
+        #contact {
+          padding-bottom: 2.2rem;
+        }
+
+        /* header band */
+        .contact-band {
+          padding: 5.4vw 0 11rem;
+          border-radius: 31px 31px 0 0;
+        }
+        .contact-leaf {
+          width: 38px;
+          height: 22px;
+          top: 10px;
+          left: 45px;
+          margin-bottom: 1.2rem;
+        }
+        .contact-head .lines {
+          font-size: 1.05rem;
+          margin-bottom: 0.7rem;
+        }
+        #contact .lines::before,
+        #contact .lines::after {
+          width: 18px;
+        }
+        .contact-head .heading {
+          font-size: clamp(2.3rem, 3.8vw, 4rem);
+        }
+        .contact-intro {
+          max-width: 40rem;
+          margin-top: 1.3rem;
+          font-size: 1.2rem;
+        }
+
+        /* card */
+        .contact-wrap {
+          max-width: 850px;
+        }
+        .contact-card {
+          margin-top: -8.1rem;
+          gap: 1.8rem;
+          padding: 1.2rem;
+          border-radius: 22px;
+        }
+
+        /* form */
+        .contact-form {
+          padding: 2.3rem;
+        }
+        .contact-form h3 {
+          font-size: 2rem;
+          margin-bottom: 0.45rem;
+        }
+        .cf-sub {
+          font-size: 1.1rem;
+          margin-bottom: 1.8rem;
+        }
+        .cf-grid {
+          gap: 1.2rem;
+        }
+        .cf-field {
+          gap: 0.45rem;
+        }
+        .cf-field label {
+          font-size: 0.85rem;
+        }
+        .cf-field input,
+        .cf-field select,
+        .cf-field textarea {
+          padding: 0.95rem 1.1rem;
+        }
+        .cf-field textarea {
+          min-height: 8.6rem;
+        }
+        .cf-error {
+          font-size: 0.95rem;
+        }
+        .cf-actions {
+          margin-top: 1.8rem;
+          gap: 1.1rem 1.4rem;
+        }
+        .cf-submit {
+          padding: 1rem 2.1rem;
+          font-size: 1.1rem;
+        }
+        .cf-submit svg {
+          width: 14px;
+          height: 14px;
+        }
+        .cf-hint {
+          font-size: 0.95rem;
+        }
+
+        /* info panel */
+        .contact-info {
+          padding: 2.3rem;
+          gap: 1.8rem;
+        }
+        .contact-info h3 {
+          font-size: 1.8rem;
+          margin-bottom: 0.35rem;
+        }
+        .ci-sub {
+          font-size: 1.1rem;
+        }
+        .ci-list {
+          gap: 1.35rem;
+        }
+        .ci-item {
+          font-size: 1.15rem;
+          gap: 1.1rem;
+        }
+        .ci-ico {
+          width: 31px;
+          height: 31px;
+        }
+        .ci-ico svg,
+        .social-icon svg {
+          width: 14px;
+          height: 14px;
+        }
+        .ci-item strong {
+          font-size: 0.85rem;
+        }
+        .social-links {
+          gap: 0.8rem;
+        }
+        .social-icon {
+          width: 30px;
+          height: 30px;
+        }
+
+        /* bottom bar */
+        .contact-foot {
+          padding-top: 2.3rem;
+          font-size: 1rem;
+        }
+        .foot-links {
+          gap: 0.7rem 1.8rem;
+        }
+      }
+
+      /* mouse devices only: iPads in landscape keep the 16px minimum so
+         Safari doesn't zoom the page when a field is tapped */
+      @media (min-width: 1025px) and (hover: hover) {
+        .cf-field input,
+        .cf-field select,
+        .cf-field textarea {
+          font-size: 1.2rem;
+        }
+      }
+
+      /* =====================================================
+         FLOATING CHAT BUTTON — ocean-themed (no green)
+         ===================================================== */
+      .whatsapp-float {
+        position: fixed;
+        right: 2rem;
+        bottom: 2rem;
+        z-index: 998;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .whatsapp-float .wa-tooltip {
+        padding: 0.8rem 1.4rem;
+        border-radius: var(--radius-s);
+        background: rgba(255, 255, 255, 0.88);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        color: var(--navy);
+        border: 1px solid var(--sky);
+        box-shadow: var(--shadow-soft);
+        font-size: 1.3rem;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateX(10px);
+        pointer-events: none;
+        transition:
+          opacity 0.3s var(--ease),
+          transform 0.3s var(--ease);
+      }
+      .whatsapp-float:hover .wa-tooltip {
+        opacity: 1;
+        transform: none;
+      }
+      .whatsapp-float .wa-btn {
+        display: grid;
+        place-items: center;
+        width: 5.4rem;
+        height: 5.4rem;
+        border-radius: 50%;
+        color: var(--foam);
+        background: linear-gradient(135deg, var(--ocean), var(--navy));
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        box-shadow: var(--shadow-lift);
+        animation: wa-ring 3.2s ease-out infinite;
+        transition: transform 0.4s var(--ease);
+      }
+      .whatsapp-float:hover .wa-btn {
+        transform: translateY(-3px) scale(1.06);
+      }
+      .whatsapp-float .wa-btn svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+      }
+      @keyframes wa-ring {
+        0% {
+          box-shadow:
+            var(--shadow-lift),
+            0 0 0 0 rgba(79, 168, 216, 0.5);
+        }
+        70%,
+        100% {
+          box-shadow:
+            var(--shadow-lift),
+            0 0 0 1.4rem rgba(79, 168, 216, 0);
+        }
+      }
+
+      /* ---- FLOATING BUTTON media ---- */
+      @media (max-width: 640px) {
+        .whatsapp-float {
+          right: 1.4rem;
+          bottom: 1.4rem;
+        }
+        .whatsapp-float .wa-btn {
+          width: 4.8rem;
+          height: 4.8rem;
+        }
+        .whatsapp-float .wa-tooltip {
+          display: none;
+        }
+      }
+
+      /* =====================================================
+         GLOBAL — reduced motion
+         ===================================================== */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- icon sprite for the service buttons -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-insta" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.6" />
+        </symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M3 10h18M8 3v4M16 3v4" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <path
+            d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"
+          />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 14" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 7l9 6 9-6" />
+        </symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24">
+          <path
+            d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.4A8.4 8.4 0 1 1 21 11.5z"
+          />
+        </symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="4" />
+          <path d="M10 9l5 3-5 3z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <header id="site-header">
+      <nav>
+        <div class="logo">
+          <svg
+            viewBox="0 0 44 44"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle
+              cx="22"
+              cy="22"
+              r="20.5"
+              stroke="#146c94"
+              stroke-width="1.1"
+            />
+            <circle
+              cx="22"
+              cy="22"
+              r="16.5"
+              stroke="#4fa8d8"
+              stroke-width="0.7"
+            />
+            <text
+              x="22"
+              y="28.5"
+              font-family="'Playfair Display', serif"
+              font-size="17"
+              font-weight="600"
+              fill="#0b3d5c"
+              text-anchor="middle"
+            >
+              MB
+            </text>
+          </svg>
+          <span
+            ><span class="accent">Marvellous</span>&nbsp;Beauty Parlour</span
+          >
+        </div>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#section2">About</a>
+          <a href="#services">Services</a>
+          <a href="#section4">Gallery</a>
+          <a href="#section5">Packages</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <a
+          href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20book%20an%20appointment."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+          >Book Appointment</a
+        >
+      </nav>
+    </header>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="#section2">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#section4">Gallery</a></li>
+        <li><a href="#section5">Packages</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a
+            href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20book%20an%20appointment."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+            >Book Appointment</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <!-- main hero butterfly: GSAP moves it (see the PATH block in its script) -->
+    <div id="bloom" aria-hidden="true">
+      <div class="bloom-loop">
+        <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg">
+          <path class="antenna" d="M117 62 C 108 42, 94 30, 84 20" />
+          <path class="antenna" d="M123 62 C 132 42, 146 30, 156 20" />
+          <g class="wings-left">
+            <path
+              class="wing upper"
+              d="M120 108 C 92 60, 40 44, 22 78 C 4 112, 28 152, 70 148 C 96 145, 114 128, 120 108 Z"
+            />
+            <path
+              class="wing lower"
+              d="M120 108 C 100 128, 76 138, 66 168 C 58 192, 84 202, 102 178 C 116 160, 121 132, 120 108 Z"
+            />
+          </g>
+          <g class="wings-right" transform="translate(240,0) scale(-1,1)">
+            <path
+              class="wing upper"
+              d="M120 108 C 92 60, 40 44, 22 78 C 4 112, 28 152, 70 148 C 96 145, 114 128, 120 108 Z"
+            />
+            <path
+              class="wing lower"
+              d="M120 108 C 100 128, 76 138, 66 168 C 58 192, 84 202, 102 178 C 116 160, 121 132, 120 108 Z"
+            />
+          </g>
+          <ellipse class="body" cx="120" cy="110" rx="6.5" ry="52" />
+        </svg>
+      </div>
+    </div>
+
+    <div id="main" class="w-full">
+      <!-- ============ SECTION 1: HERO ============ -->
+      <div id="section1">
+        <div class="butterflies" id="butterflies" aria-hidden="true"></div>
+        <span class="lines">Beauty &amp; Bridal Studio</span>
+        <h1 class="heading" id="hero-title">Effortless Radiance</h1>
+        <p>
+          Twelve years of personalised beauty and bridal care, in a studio built
+          around a simple idea — calm surroundings make for the best results.
+        </p>
+        <a class="home-chip" href="#home-service">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Home services available across Hyderabad
+        </a>
+      </div>
+
+      <!-- ============ SECTION 2: TRUE ELEGANCE ============ -->
+      <div id="section2">
+        <div class="content-wrapper" data-reveal>
+          <h2 class="heading">True Elegance</h2>
+          <p>
+            With over 12 years of experience in beauty and skincare, we enhance
+            your natural beauty through personalised care — every treatment
+            tailored to your skin type, tone, and texture, for results that are
+            safe, effective, and confidence-boosting.
+          </p>
+          <a
+            href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20book%20an%20appointment."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+            >Book Appointment</a
+          >
+        </div>
+        <div class="feature-wrapper" data-stagger>
+          <div class="feature-box" data-reveal>
+            <div class="feature-name">Skin-Safe Formulas</div>
+            <div class="feature-detail">
+              Dermatologically mindful products suited to every skin type and
+              tone.
+            </div>
+          </div>
+          <div class="feature-box" data-reveal>
+            <div class="feature-name">12+ Years of Expertise</div>
+            <div class="feature-detail">
+              A trained team with over a decade of hands-on bridal and skincare
+              experience.
+            </div>
+          </div>
+          <div class="feature-box" data-reveal>
+            <div class="feature-name">Personalised Rituals</div>
+            <div class="feature-detail">
+              No two treatments are alike — every visit is shaped around you.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SECTION 3: SIGNATURE RITUAL ============ -->
+      <div id="section3">
+        <h2 class="heading" data-reveal="mask">
+          <span>Signature Ritual</span>
+        </h2>
+        <div class="content-wrapper">
+          <div class="media" data-reveal="media">
+            <div class="media-frame">
+              <span class="media-blob" aria-hidden="true"></span>
+              <span class="media-ring" aria-hidden="true"></span>
+              <div class="media-card">
+                <div class="media-img">
+                  <img
+                    src="./images/About.png"
+                    alt="A bridal beauty consultation at Marvellous Beauty Parlour"
+                    width="500"
+                    height="625"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="content" data-stagger>
+            <p data-reveal>
+              Every bridal booking begins the same way — a quiet consultation, a
+              skin and style reading, and a plan built entirely around you. From
+              the first patch test to the final touch of mehendi, nothing is
+              rushed.
+            </p>
+            <p data-reveal>
+              It's the reason brides return years later for their anniversary
+              glow, and why regulars book their monthly facial like clockwork —
+              the ritual is as much the point as the result.
+            </p>
+            <ul class="steps" data-stagger>
+              <li data-reveal><b>01</b>Consultation</li>
+              <li data-reveal><b>02</b>Skin &amp; style reading</li>
+              <li data-reveal><b>03</b>Tailored plan</li>
+              <li data-reveal><b>04</b>Treatments &amp; visit</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SERVICES ============ -->
+      <div id="services">
+        <div data-reveal>
+          <h2 class="heading">Our Services</h2>
+          <p class="svc-subtitle">
+            A curated menu of beauty treatments designed to refresh, restore,
+            and reveal your natural glow.
+          </p>
+        </div>
+
+        <div class="swiper services-swiper" data-reveal>
+          <div class="swiper-wrapper" id="services-slides"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <!-- ============ SECTION 4: OUR WORK ============ -->
+      <div id="section4">
+        <div class="work-head" data-reveal>
+          <div class="work-title">
+            <span class="lines">Portfolio</span>
+            <h2 class="heading">Our <em>Work</em></h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <a
+            href="https://instagram.com/marvellous.beauty.parlour"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+            >Explore More</a
+          >
+        </div>
+
+        <div class="work-board">
+          <div class="work-stage" id="work-stage">
+            <img
+              src="./images/spa.webp"
+              alt="Spa therapy at Marvellous Beauty Parlour"
+              class="img1"
+              loading="lazy"
+            />
+            <img
+              src="./images/makeup.webp"
+              alt="Bridal makeup at Marvellous Beauty Parlour"
+              class="img2"
+              loading="lazy"
+            />
+            <img
+              src="./images/mehendi.jpg"
+              alt="Mehendi design at Marvellous Beauty Parlour"
+              class="img3"
+              loading="lazy"
+            />
+            <img
+              src="./images/fruit-facial.jpg"
+              alt="Glow facial at Marvellous Beauty Parlour"
+              class="img4"
+              loading="lazy"
+            />
+            <img
+              src="./images/Haircut.webp"
+              alt="Hair styling at Marvellous Beauty Parlour"
+              class="img5"
+              loading="lazy"
+            />
+            <img
+              src="./images/manicure.webp"
+              alt="Manicure at Marvellous Beauty Parlour"
+              class="img6"
+              loading="lazy"
+            />
+            <img
+              src="./images/pedicure.webp"
+              alt="Pedicure at Marvellous Beauty Parlour"
+              class="img7"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SECTION 5: PACKAGES ============ -->
+      <div id="section5">
+        <div data-reveal>
+          <h2 class="heading">Signature Packages</h2>
+          <p class="packages-subheading">
+            Curated bridal and beauty packages, tiered to match your day — each
+            one built from our most-requested treatments.
+          </p>
+        </div>
+
+        <div class="packages-grid" data-stagger>
+          <div class="package-card bronze-tier" data-reveal>
+            <div>
+              <h3 class="package-title">Bronze Bridal</h3>
+              <span class="rule" aria-hidden="true"></span>
+              <ul class="package-items-list">
+                <li>Full face threading</li>
+                <li>Hairstyle</li>
+                <li>Bridal Makeup simple</li>
+                <li>Saree Draping</li>
+                <li>Simple mehendi</li>
+              </ul>
+            </div>
+            <div class="price-container">
+              <span class="old-price">₹5,000</span>
+              <span class="new-price">₹3,000</span>
+            </div>
+          </div>
+          <div class="package-card gold-tier" data-reveal>
+            <div>
+              <h3 class="package-title">Gold Bridal</h3>
+              <span class="rule" aria-hidden="true"></span>
+              <ul class="package-items-list">
+                <li>Premium bridal glow facials</li>
+                <li>Waxing full hands and legs</li>
+                <li>Full face threading</li>
+                <li>Manicure &amp; pedicure</li>
+                <li>Hair spa</li>
+                <li>Blow dry</li>
+                <li>Hairstyle</li>
+                <li>Bridal Makeup hd makeup</li>
+                <li>Saree Draping</li>
+                <li>Acrylic clip on nails</li>
+              </ul>
+            </div>
+            <div class="price-container">
+              <span class="old-price">₹12,000</span>
+              <span class="new-price">₹8,000</span>
+            </div>
+          </div>
+          <div class="package-card silver-tier" data-reveal>
+            <div>
+              <h3 class="package-title">Silver Bridal</h3>
+              <span class="rule" aria-hidden="true"></span>
+              <ul class="package-items-list">
+                <li>Bridal glow facials</li>
+                <li>Waxing full hands</li>
+                <li>Simple nail art</li>
+                <li>Hairstyle</li>
+                <li>Bridal Makeup hd makeup</li>
+                <li>Saree Draping</li>
+                <li>Half hands mehendi</li>
+              </ul>
+            </div>
+            <div class="price-container">
+              <span class="old-price">₹8,000</span>
+              <span class="new-price">₹5,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="discount-banner" data-reveal>
+          <div class="discount-badge">
+            <span class="badge-number">25%</span>
+            <span class="badge-text">OFF</span>
+          </div>
+          <div class="banner-content">
+            <span class="banner-tag">Limited-time offer</span>
+            <h2>Book Now And Get <em>25% Off</em></h2>
+            <p>25% off all professional makeup and bridal packages.</p>
+          </div>
+          <a
+            href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20book%20an%20appointment%20and%20claim%20the%2025%25%20discount%20offer."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="book-btn"
+          >
+            Book Appointment
+            <span class="wa-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"
+                />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ============ HOME SERVICES ============ -->
+      <div id="home-service">
+        <div class="home-card" data-reveal>
+          <div class="home-copy">
+            <h2 class="heading">We Come <em>To You</em></h2>
+            <p>
+              Can't step out? We bring the parlour to your home anywhere in
+              Hyderabad — for brides on their big day, family functions,
+              festivals and every occasion in between.
+            </p>
+            <a
+              href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20book%20a%20home%20service%20in%20Hyderabad."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn"
+              >Book a Home Visit</a
+            >
+          </div>
+
+          <ul class="home-list" data-stagger>
+            <li data-reveal>
+              <span class="home-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </span>
+              <div>
+                <h3>Brides</h3>
+                <p>
+                  Bridal makeup, hairstyle, saree draping and mehendi, done at
+                  your home.
+                </p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="home-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </span>
+              <div>
+                <h3>Functions &amp; Events</h3>
+                <p>
+                  Makeup and styling for engagements, festivals and family
+                  functions.
+                </p>
+              </div>
+            </li>
+            <li data-reveal>
+              <span class="home-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="20 12 20 22 4 22 4 12" />
+                  <rect x="2" y="7" width="20" height="5" />
+                  <line x1="12" y1="22" x2="12" y2="7" />
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </svg>
+              </span>
+              <div>
+                <h3>Any Occasion</h3>
+                <p>
+                  Message us the date and the services you need, and we'll take
+                  it from there.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="contact-band">
+        <div class="contact-head" data-reveal>
+          <span class="contact-leaf" aria-hidden="true"></span>
+          <span class="lines">Contact</span>
+          <h2 class="heading">Visit Our <em>Shop</em> Today</h2>
+          <p class="contact-intro">
+            Send us a message and we'll reply on WhatsApp — or step into the
+            studio in Kothapet, Hyderabad.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-card" data-reveal>
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Get In Touch</h3>
+            <p class="cf-sub">
+              Tell us what you're looking for and we'll get back to you.
+            </p>
+            <div class="cf-grid">
+              <div class="cf-field">
+                <label for="cf-name">Name</label>
+                <input
+                  id="cf-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+                />
+                <small class="cf-error">Please enter your name</small>
+              </div>
+              <div class="cf-field">
+                <label for="cf-phone">Phone</label>
+                <input
+                  id="cf-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="Your phone number"
+                  required
+                />
+                <small class="cf-error"
+                  >Please enter a valid phone number</small
+                >
+              </div>
+              <div class="cf-field cf-field--full">
+                <label for="cf-service">Service</label>
+                <select id="cf-service" name="service">
+                  <option value="">Select a service</option>
+                  <option>Facial</option>
+                  <option>Waxing</option>
+                  <option>Hair Styling</option>
+                  <option>Spa</option>
+                  <option>Manicure</option>
+                  <option>Pedicure</option>
+                  <option>Mehendi</option>
+                  <option>Makeup</option>
+                  <option>Bridal Package</option>
+                  <option>Home Service</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="cf-field cf-field--full">
+                <label for="cf-message">Message</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  placeholder="Date, occasion or anything else we should know"
+                ></textarea>
+              </div>
+            </div>
+            <div class="cf-actions">
+              <button type="submit" class="btn cf-submit">
+                <svg aria-hidden="true"><use href="#i-chat" /></svg>
+                Send on WhatsApp
+              </button>
+              <p class="cf-hint" id="cf-status" role="status">
+                Your message opens in WhatsApp, ready to send.
+              </p>
+            </div>
+          </form>
+
+          <aside class="contact-info">
+            <div>
+              <h3>Contact Information</h3>
+              <p class="ci-sub">
+                Prefer to call or drop by? We'd love to see you.
+              </p>
+            </div>
+            <ul class="ci-list">
+              <li class="ci-item">
+                <span class="ci-ico" aria-hidden="true"
+                  ><svg><use href="#i-pin" /></svg
+                ></span>
+                <span>
+                  <strong>Visit us</strong>
+                  <a
+                    href="https://share.google/tdV2hAWkJndINqjT6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >2/12, near Yashodamma, Elite, Maruthi Nagar, Kothapet,
+                    Hyderabad, Telangana 500102</a
+                  >
+                </span>
+              </li>
+              <li class="ci-item">
+                <span class="ci-ico" aria-hidden="true"
+                  ><svg><use href="#i-phone" /></svg
+                ></span>
+                <span>
+                  <strong>Call</strong>
+                  <a href="tel:+919390546774">+91 93905 46774</a>
+                </span>
+              </li>
+              <li class="ci-item">
+                <span class="ci-ico" aria-hidden="true"
+                  ><svg><use href="#i-mail" /></svg
+                ></span>
+                <span>
+                  <strong>Email</strong>
+                  <a href="mailto:marvellousbeautyparlour5@gmail.com"
+                    >marvellousbeautyparlour5@gmail.com</a
+                  >
+                </span>
+              </li>
+              <li class="ci-item">
+                <span class="ci-ico" aria-hidden="true"
+                  ><svg><use href="#i-clock" /></svg
+                ></span>
+                <span>
+                  <strong>Opening hours</strong>
+                  Mon – Fri, 10am – 8pm<br />Sat – Sun, 12pm – 8pm
+                </span>
+              </li>
+            </ul>
+            <div class="social-links">
+              <a
+                href="https://instagram.com/marvellous.beauty.parlour"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="Instagram"
+                ><svg aria-hidden="true"><use href="#i-insta" /></svg
+              ></a>
+              <a
+                href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20know%20more."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="WhatsApp"
+                ><svg aria-hidden="true"><use href="#i-chat" /></svg
+              ></a>
+              <a
+                href="https://www.youtube.com/@Marvellousbeautyparlour"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-icon"
+                aria-label="YouTube"
+                ><svg aria-hidden="true"><use href="#i-youtube" /></svg
+              ></a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="contact-foot">
+          <p class="copyright">Copyright &copy; Marvellous Beauty Parlour</p>
+          <ul class="foot-links">
+            <li><a href="#section2">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#section4">Gallery</a></li>
+            <li><a href="#section5">Packages</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- floating chat button -->
+    <div class="whatsapp-float">
+      <span class="wa-tooltip">Chat with us</span>
+      <a
+        class="wa-btn"
+        href="https://wa.me/919390546774?text=Hi%20Marvellous%20Beauty%20Parlour!%20I%27d%20like%20to%20book%20an%20appointment."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <script>
+      // mobile slide-in menu
+      const navToggle = document.getElementById("nav-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      function closeMenu() {
+        document.body.classList.remove("menu-open");
+        navToggle.classList.remove("is-active");
+        navToggle.setAttribute("aria-expanded", "false");
+        if (window.lenis) window.lenis.start();
+      }
+      function openMenu() {
+        document.body.classList.add("menu-open");
+        navToggle.classList.add("is-active");
+        navToggle.setAttribute("aria-expanded", "true");
+        if (window.lenis) window.lenis.stop();
+      }
+      navToggle.addEventListener("click", () => {
+        document.body.classList.contains("menu-open")
+          ? closeMenu()
+          : openMenu();
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenu();
+      });
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 1024) closeMenu();
+      });
+
+      // header background once the page is scrolled (rAF-throttled)
+      const siteHeader = document.getElementById("site-header");
+      let headerTick = false;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (headerTick) return;
+          headerTick = true;
+          requestAnimationFrame(() => {
+            siteHeader.classList.toggle("is-scrolled", window.scrollY > 40);
+            headerTick = false;
+          });
+        },
+        { passive: true },
+      );
+    </script>
+
+    <script>
+      (function () {
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        /* ---------- build the hero butterflies ---------- */
+        const wings =
+          '<path class="wing" d="M17 17 C 8 4,-2 6,3 15 C 6 21,13 20,17 17 Z" fill="#73bde5"/>' +
+          '<path class="wing right" d="M17 17 C 26 4,36 6,31 15 C 28 21,21 20,17 17 Z" fill="#bfe6f2"/>';
+        document.getElementById("butterflies").innerHTML = Array.from(
+          { length: 13 },
+          (_, i) =>
+            `<svg class="butterfly b${i + 1}" viewBox="0 0 34 34">${wings}</svg>`,
+        ).join("");
+
+        /* ---------- build the services slides ----------
+           To add or edit a service, change this list only. */
+        const SERVICES = [
+          [
+            "Facial",
+            "fruit-facial.jpg",
+            "Facial treatment",
+            "Rejuvenating skincare treatments that cleanse, nourish, and restore your natural glow.",
+          ],
+          [
+            "Waxing",
+            "waxing.webp",
+            "Waxing service",
+            "Gentle and effective hair removal for smooth, long-lasting results.",
+          ],
+          [
+            "Hair Styling",
+            "Haircut.webp",
+            "Hair styling",
+            "Stylish haircuts tailored to suit your face shape and personal style.",
+          ],
+          [
+            "Spa",
+            "spa.webp",
+            "Spa therapy",
+            "Relaxing spa therapies designed to refresh your body, calm your mind, and restore your well-being.",
+          ],
+          [
+            "Manicure",
+            "manicure.webp",
+            "Manicure",
+            "Professional nail and hand care for healthy, soft and beautifully groomed hands.",
+          ],
+          [
+            "Pedicure",
+            "pedicure.webp",
+            "Pedicure",
+            "Refreshing foot care that cleanses, exfoliates, and pampers your feet.",
+          ],
+          [
+            "Mehendi",
+            "mehendi.jpg",
+            "Mehendi design",
+            "Beautiful, intricate henna designs for weddings, festivals, and special occasions.",
+          ],
+          [
+            "Makeup",
+            "makeup.webp",
+            "Makeup",
+            "Customised makeup looks that complement your style, features, and personality.",
+          ],
+          [
+            "Home Service",
+            "About.png",
+            "Beauty service at your home",
+            "Bridal, function and party beauty services, brought to your doorstep anywhere in Hyderabad.",
+            "Hi Marvellous Beauty Parlour! I'd like to book a home service in Hyderabad.",
+          ],
+        ];
+        const INSTA = "https://instagram.com/marvellous.beauty.parlour";
+        const icon = (id) =>
+          `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+        document.getElementById("services-slides").innerHTML = SERVICES.map(
+          ([name, img, alt, desc, msg], i) => {
+            const wa =
+              "https://wa.me/919390546774?text=" +
+              encodeURIComponent(
+                msg ||
+                  `Hi Marvellous Beauty Parlour! I'd like to book the ${name} service.`,
+              );
+            return `
+          <div class="swiper-slide">
+            <article class="svc-box" data-reveal="zoom" style="--delay:${(i % 4) * 0.1}s">
+              <div class="svc-image">
+                <div class="svc-pic"><img src="./images/${img}" alt="${alt}" loading="lazy" /></div>
+                <div class="svc-actions">
+                  <a class="svc-btn" href="${INSTA}" target="_blank" rel="noopener noreferrer" aria-label="Explore ${name} on Instagram">${icon("i-insta")}Explore</a>
+                  <a class="svc-btn" href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="Book ${name} on WhatsApp">${icon("i-cal")}Book Service</a>
+                  <a class="svc-btn" href="#contact" aria-label="Contact us about ${name}">${icon("i-phone")}Contact Us</a>
+                </div>
+              </div>
+              <div class="svc-info">
+                <h3>${name}</h3>
+                <p>${desc}</p>
+              </div>
+            </article>
+          </div>`;
+          },
+        ).join("");
+
+        /* ---------- Lenis smooth scroll ----------
+           Touch scrolling stays native (no syncTouch): it's smoother on
+           phones and keeps the reveals in step with your finger. */
+        const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: !reduceMotion,
+        });
+        window.lenis = lenis;
+        if (window.gsap && window.ScrollTrigger) {
+          // one shared clock: ScrollTrigger follows Lenis' smoothed scroll
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (time) => {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          };
+          requestAnimationFrame(raf);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const id = link.getAttribute("href");
+            if (!id || id === "#") return;
+            const target = document.querySelector(id);
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target, {
+              duration: 1.4,
+              easing: (t) => 1 - Math.pow(1 - t, 3),
+            });
+          });
+        });
+
+        /* ---------- shared reveal system ---------- */
+        // stagger children of [data-stagger] containers
+        document.querySelectorAll("[data-stagger]").forEach((group) => {
+          let i = 0;
+          group
+            .querySelectorAll(":scope > [data-reveal]")
+            .forEach((child) =>
+              child.style.setProperty("--delay", i++ * 0.12 + "s"),
+            );
+        });
+
+        const revealEls = document.querySelectorAll("[data-reveal]");
+
+        // remember each element's reveal type so it can be re-armed later
+        revealEls.forEach((el) => {
+          el._revealType = el.getAttribute("data-reveal");
+          if (["mask", "media"].includes(el._revealType)) return;
+          // once an element has finished revealing, hand it back to its normal
+          // CSS so hover lifts etc. work (the reveal rules would override them)
+          el.addEventListener("transitionend", (e) => {
+            if (
+              e.target === el &&
+              e.propertyName === "transform" &&
+              el.classList.contains("in-view")
+            )
+              el.removeAttribute("data-reveal");
+          });
+        });
+
+        // put an element back to its hidden start state (instantly, while off-screen)
+        function rearm(el) {
+          el.classList.add("rv-reset");
+          el.classList.remove("in-view");
+          if (el._revealType !== null)
+            el.setAttribute("data-reveal", el._revealType);
+          void el.offsetWidth; // flush so the reset has no transition
+          el.classList.remove("rv-reset");
+        }
+
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          revealEls.forEach((el) => el.classList.add("in-view"));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const el = entry.target;
+                if (entry.isIntersecting) {
+                  if (entry.intersectionRatio >= 0.1)
+                    el.classList.add("in-view");
+                } else if (el.classList.contains("in-view")) {
+                  rearm(el);
+                }
+              });
+            },
+            { threshold: [0, 0.1], rootMargin: "0px 0px -6% 0px" },
+          );
+          revealEls.forEach((el) => io.observe(el));
+        }
+
+        /* ---------- hero title: wrap letters (CSS animates them) ---------- */
+        const title = document.getElementById("hero-title");
+        if (title) {
+          if (!reduceMotion) {
+            const text = title.textContent.trim();
+            const rnd = (a, b) => Math.random() * (b - a) + a;
+            title.setAttribute("aria-label", text);
+            title.textContent = "";
+            text.split(" ").forEach((word, wi, words) => {
+              const w = document.createElement("span");
+              w.className = "word";
+              w.setAttribute("aria-hidden", "true");
+              [...word].forEach((ch) => {
+                const c = document.createElement("span");
+                c.className = "char";
+                c.textContent = ch;
+                c.style.setProperty("--y", rnd(-100, 100).toFixed(0) + "%");
+                c.style.setProperty("--r", rnd(-30, 30).toFixed(0) + "deg");
+                c.style.setProperty("--d", rnd(0, 0.5).toFixed(2) + "s");
+                w.appendChild(c);
+              });
+              title.appendChild(w);
+              if (wi < words.length - 1)
+                title.appendChild(document.createTextNode(" "));
+            });
+          }
+          title.classList.add("is-ready");
+        }
+      })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      /* On touch devices there is no hover, so the action bar is driven by
+         .is-active: it goes to the slide that is active (on display) and to
+         whichever card the user touches. Mouse users keep the CSS hover. */
+      const touchOnly = window.matchMedia("(hover: none)");
+      function setActiveCard(box) {
+        document.querySelectorAll(".svc-box.is-active").forEach((b) => {
+          if (b !== box) b.classList.remove("is-active");
+        });
+        if (box) box.classList.add("is-active");
+      }
+      function syncActiveCard(sw) {
+        if (!touchOnly.matches) return;
+        const slide = sw.slides[sw.activeIndex];
+        setActiveCard(slide && slide.querySelector(".svc-box"));
+      }
+
+      const servicesSwiper = new Swiper(".services-swiper", {
+        slidesPerView: 1.15,
+        spaceBetween: 16,
+        speed: 700,
+        grabCursor: true,
+        pagination: {
+          el: ".services-swiper .swiper-pagination",
+          clickable: true,
+        },
+        breakpoints: {
+          560: { slidesPerView: 2, spaceBetween: 20 },
+          900: { slidesPerView: 3, spaceBetween: 28 },
+          1200: { slidesPerView: 4, spaceBetween: 28 },
+        },
+        on: {
+          init: syncActiveCard,
+          slideChange: syncActiveCard,
+        },
+      });
+
+      // touching a card (finger or pen) makes it the active one
+      document
+        .querySelector(".services-swiper")
+        .addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" || !touchOnly.matches) return;
+          const box = e.target.closest(".svc-box");
+          if (box) setActiveCard(box);
+        });
+    </script>
+
+    <script>
+      // Our Work: the photo pop-in plays every time the collage scrolls into view
+      (function () {
+        const stage = document.getElementById("work-stage");
+        if (!stage) return;
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduce || !("IntersectionObserver" in window)) {
+          stage.classList.add("in-view");
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.1)
+                stage.classList.add("in-view");
+              else if (!entry.isIntersecting) stage.classList.remove("in-view");
+            });
+          },
+          { threshold: [0, 0.1] },
+        );
+        io.observe(stage);
+      })();
+    </script>
+
+    <script>
+      // Contact form: no server needed — it builds a WhatsApp message
+      (function () {
+        const form = document.getElementById("contact-form");
+        if (!form) return;
+        const status = document.getElementById("cf-status");
+        const nameEl = document.getElementById("cf-name");
+        const phoneEl = document.getElementById("cf-phone");
+        const serviceEl = document.getElementById("cf-service");
+        const messageEl = document.getElementById("cf-message");
+
+        function setInvalid(el, bad) {
+          el.closest(".cf-field").classList.toggle("invalid", bad);
+          el.setAttribute("aria-invalid", bad ? "true" : "false");
+        }
+        [nameEl, phoneEl].forEach((el) =>
+          el.addEventListener("input", () => setInvalid(el, false)),
+        );
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = nameEl.value.trim();
+          const phone = phoneEl.value.trim();
+          const badName = name.length < 2;
+          const badPhone = phone.replace(/\D/g, "").length < 8;
+          setInvalid(nameEl, badName);
+          setInvalid(phoneEl, badPhone);
+          if (badName || badPhone) {
+            (badName ? nameEl : phoneEl).focus();
+            return;
+          }
+          const service = serviceEl.value;
+          const message = messageEl.value.trim();
+          const lines = [
+            "Hi Marvellous Beauty Parlour!",
+            "Name: " + name,
+            "Phone: " + phone,
+          ];
+          if (service) lines.push("Service: " + service);
+          if (message) lines.push("Message: " + message);
+          const url =
+            "https://wa.me/919390546774?text=" +
+            encodeURIComponent(lines.join("\n"));
+          window.open(url, "_blank", "noopener");
+          status.textContent = "Opening WhatsApp — just press send.";
+        });
+      })();
+    </script>
+    <script>
+      // Main hero butterfly (#bloom): rests on the hero heading; GSAP +
+      // ScrollTrigger move it as you scroll. Put your own path in the
+      // PATH block below.
+      (function () {
+        const bloom = document.getElementById("bloom");
+        const hero = document.getElementById("section1");
+        const heroHeading = document.getElementById("hero-title");
+        if (!bloom || !hero || !heroHeading) return;
+        if (!window.gsap || !window.ScrollTrigger) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          bloom.hidden = true;
+          return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        // x / y of a point inside `el`, as an offset from the viewport centre.
+        // The butterfly sits at the viewport centre when x = 0 and y = 0.
+        function getPos(el, xPercent, yPercent) {
+          const rect = el.getBoundingClientRect();
+          return {
+            x:
+              rect.left +
+              rect.width * xPercent -
+              document.documentElement.clientWidth / 2,
+            y: rect.top + rect.height * yPercent - window.innerHeight / 2,
+          };
+        }
+
+        // centre it on its own box, small and upright
+        gsap.set(bloom, {
+          xPercent: -50,
+          yPercent: -50,
+          scale: 0.85,
+          rotate: 0,
+        });
+
+        // hero resting spot: centre of the heading, measured as if at scroll 0
+        const restPos = () => {
+          const r = heroHeading.getBoundingClientRect();
+          return {
+            x: r.left + r.width / 2 - document.documentElement.clientWidth / 2,
+            y: r.top + window.scrollY + r.height / 2 - window.innerHeight / 2,
+          };
+        };
+
+        // fade in once the hero title letters have landed
+        gsap.to(bloom, {
+          opacity: 1,
+          duration: 1,
+          delay: 0.8,
+          ease: "power2.out",
+        });
+
+        /* ======================= PATH =======================
+           Each waypoint is [x, y, scale]:
+             x, y   fractions of the screen: 0,0 = top-left, 1,1 = bottom-right.
+                    Go below 0 or above 1 to fly off the screen.
+             scale  optional size at that point (1 = normal).
+           The butterfly flies a smooth curve through the points and always
+           points the way it is travelling (head first).
+           The flight starts when the hero is at the top and ends when
+           #section2 reaches the top of the screen (see scrollTrigger below). */
+        const REST_ANGLE = 25; // final tilt: 0 = head up, 90 = head right, -90 = head left
+        const SHOW_PATH = false; // true = draw the route on screen while you tune it
+
+        const PATH = [
+          // 1) lifts off the hero heading, climbs to the top-right, leaves the top edge
+          [0.557, 0.255, 0.8],
+          [0.594, 0.184],
+          [0.647, 0.124],
+          [0.726, 0.053],
+          [0.789, 0.018, 0.6],
+          [0.841, 0.0],
+          // out of sight: hooks round the top-right corner
+          [0.93, -0.1],
+          [1.08, -0.07],
+          [1.1, 0.1, 0.7],
+          [1.04, 0.19],
+          // 2) re-enters at the right edge and sweeps down and to the left
+          [0.996, 0.233],
+          [0.957, 0.336],
+          [0.904, 0.478, 0.9],
+          [0.836, 0.57],
+          [0.752, 0.728],
+          [0.704, 0.826, 1.05],
+          [0.655, 0.924],
+          // scoops round at the bottom and climbs back up
+          [0.58, 0.99],
+          [0.5, 0.9],
+          [0.52, 0.68],
+          [0.58, 0.5, 1.25],
+          // 3) rests to the right of the "True Elegance" heading
+          [0.615, 0.418, 1.3],
+        ];
+
+        /* ---- engine: builds the curve and places the butterfly ---- */
+        const clamp01 = (v) => Math.min(1, Math.max(0, v));
+        const smooth = (v) => v * v * (3 - 2 * v);
+        const vw = () => document.documentElement.clientWidth;
+        const vh = () => window.innerHeight;
+        let samples = [];
+        let total = 1;
+
+        function build() {
+          const rest = restPos();
+          const pts = [{ x: rest.x, y: rest.y, s: 0.85 }].concat(
+            PATH.map(([fx, fy, sc]) => ({
+              x: (fx - 0.5) * vw(),
+              y: (fy - 0.5) * vh(),
+              s: sc === undefined ? null : sc,
+            })),
+          );
+          const n = pts.length;
+
+          // direction the curve takes through each waypoint
+          const dir = pts.map((_, i) => {
+            const p = pts[Math.max(0, i - 1)];
+            const q = pts[Math.min(n - 1, i + 1)];
+            const l = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+            return { x: (q.x - p.x) / l, y: (q.y - p.y) / l };
+          });
+
+          // sample the curve (cubic Hermite between waypoints)
+          const STEPS = 40;
+          const out = [];
+          const wp = [0]; // sample index of every waypoint
+          let len = 0;
+          for (let i = 0; i < n - 1; i++) {
+            const p0 = pts[i];
+            const p1 = pts[i + 1];
+            const d = Math.hypot(p1.x - p0.x, p1.y - p0.y);
+            for (let k = i === 0 ? 0 : 1; k <= STEPS; k++) {
+              const t = k / STEPS;
+              const t2 = t * t;
+              const t3 = t2 * t;
+              const h00 = 2 * t3 - 3 * t2 + 1;
+              const h10 = t3 - 2 * t2 + t;
+              const h01 = -2 * t3 + 3 * t2;
+              const h11 = t3 - t2;
+              const x =
+                h00 * p0.x +
+                h10 * dir[i].x * d +
+                h01 * p1.x +
+                h11 * dir[i + 1].x * d;
+              const y =
+                h00 * p0.y +
+                h10 * dir[i].y * d +
+                h01 * p1.y +
+                h11 * dir[i + 1].y * d;
+              const prev = out[out.length - 1];
+              if (prev) len += Math.hypot(x - prev.x, y - prev.y);
+              out.push({ x, y, len });
+            }
+            wp.push(out.length - 1);
+          }
+
+          // heading at every sample, unwrapped so it never jumps by 360deg
+          let prevRot = null;
+          out.forEach((smp, i) => {
+            const a = out[Math.max(0, i - 1)];
+            const b = out[Math.min(out.length - 1, i + 1)];
+            let rot = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 90;
+            if (prevRot !== null)
+              rot += Math.round((prevRot - rot) / 360) * 360;
+            smp.rot = prevRot = rot;
+          });
+
+          // size: eased between the waypoints that have a scale
+          total = out[out.length - 1].len || 1;
+          const keys = pts
+            .map((pt, i) => ({ len: out[wp[i]].len, s: pt.s }))
+            .filter((k) => k.s !== null);
+          if (keys[keys.length - 1].len < total)
+            keys.push({ len: total, s: keys[keys.length - 1].s });
+          out.forEach((smp) => {
+            let a = keys[0];
+            let b = keys[keys.length - 1];
+            for (let j = 0; j < keys.length - 1; j++) {
+              if (smp.len >= keys[j].len && smp.len <= keys[j + 1].len) {
+                a = keys[j];
+                b = keys[j + 1];
+                break;
+              }
+            }
+            const span = b.len - a.len || 1;
+            smp.scale =
+              a.s + (b.s - a.s) * smooth(clamp01((smp.len - a.len) / span));
+          });
+          samples = out;
+
+          if (SHOW_PATH) drawPath();
+        }
+
+        function apply(t) {
+          if (!samples.length) return;
+          const target = clamp01(t) * total;
+          let lo = 0;
+          let hi = samples.length - 1;
+          while (hi - lo > 1) {
+            const mid = (lo + hi) >> 1;
+            if (samples[mid].len <= target) lo = mid;
+            else hi = mid;
+          }
+          const a = samples[lo];
+          const b = samples[hi];
+          const f = b.len === a.len ? 0 : (target - a.len) / (b.len - a.len);
+          const mix = (u, v) => u + (v - u) * f;
+
+          // angle: ease in from upright, follow the path, ease out to the rest tilt
+          const end = samples[samples.length - 1].rot;
+          const restRot =
+            REST_ANGLE + Math.round((end - REST_ANGLE) / 360) * 360;
+          let rot = mix(a.rot, b.rot) * smooth(clamp01(t / 0.05));
+          const w = smooth(clamp01((t - 0.9) / 0.1));
+          rot = rot * (1 - w) + restRot * w;
+
+          // after the path ends it travels up with the page
+          const st = flight.scrollTrigger;
+          const follow = st ? Math.max(0, window.scrollY - st.end) : 0;
+
+          gsap.set(bloom, {
+            x: mix(a.x, b.x),
+            y: mix(a.y, b.y) - follow,
+            rotate: rot,
+            scale: mix(a.scale, b.scale),
+          });
+        }
+
+        // optional on-screen preview of the route
+        function drawPath() {
+          let svg = document.getElementById("bloom-debug");
+          if (!svg) {
+            svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.id = "bloom-debug";
+            svg.setAttribute(
+              "style",
+              "position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none",
+            );
+            svg.innerHTML =
+              '<polyline fill="none" stroke="#e0449b" stroke-width="2" stroke-dasharray="6 6"/>';
+            document.body.appendChild(svg);
+          }
+          svg.firstChild.setAttribute(
+            "points",
+            samples
+              .map((p) => p.x + vw() / 2 + "," + (p.y + vh() / 2))
+              .join(" "),
+          );
+        }
+
+        const proxy = { t: 0 };
+        const flight = gsap.to(proxy, {
+          t: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            endTrigger: "#section2",
+            end: "top 5%",
+            scrub: 1.2,
+            invalidateOnRefresh: true,
+            // markers: true, // shows the start / end lines while you tune it
+          },
+          onUpdate: () => apply(proxy.t),
+        });
+        // keeps the "travels up with the page" part live after the path ends
+        ScrollTrigger.create({
+          start: 0,
+          end: "max",
+          onUpdate: () => apply(proxy.t),
+        });
+        ScrollTrigger.addEventListener("refresh", () => {
+          build();
+          apply(proxy.t);
+        });
+        build();
+        apply(0);
+        /* ===================================================== */
+
+        ScrollTrigger.addEventListener("refresh", () => {
+          if (window.lenis) window.lenis.update();
+        });
+        window.addEventListener("load", () => ScrollTrigger.refresh());
+      })();
+    </script>
+  </body>
+</html>
