@@ -1615,6 +1615,13 @@
         object-position: center bottom;
       }
 
+      /* Our Work photos: double-click / double-tap opens Instagram */
+      .work-stage img {
+        cursor: pointer;
+        touch-action: manipulation;
+        user-select: none;
+      }
+
       /* photos pop in one after another each time the collage scrolls in */
       @keyframes photo-pop {
         from {
@@ -3254,8 +3261,8 @@
               loading="lazy"
             />
             <img
-              src="./images/work-threading.jpg"
-              alt="Eyebrow threading at Marvellous Beauty Parlour"
+              src="./images/work-waxing.jpg"
+              alt="Waxing at Marvellous Beauty Parlour"
               class="img7"
               loading="lazy"
             />
@@ -4325,5 +4332,30 @@
         window.addEventListener("load", () => ScrollTrigger.refresh());
       })();
     </script>
+    <script>
+      // Our Work: double-click (or double-tap) a photo to open Instagram
+      (function () {
+        const stage = document.getElementById("work-stage");
+        if (!stage) return;
+        let lastImg = null;
+        let lastTime = 0;
+        stage.addEventListener("click", (e) => {
+          const img = e.target.closest("img");
+          if (!img) return;
+          if (img === lastImg && e.timeStamp - lastTime < 400) {
+            lastImg = null;
+            window.open(
+              "https://instagram.com/marvellous.beauty.parlour",
+              "_blank",
+              "noopener,noreferrer",
+            );
+            return;
+          }
+          lastImg = img;
+          lastTime = e.timeStamp;
+        });
+      })();
+    </script>
+
   </body>
 </html>
