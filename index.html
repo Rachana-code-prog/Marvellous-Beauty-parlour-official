@@ -2714,6 +2714,49 @@
         }
       }
 
+      /* phones: compact contact form */
+      @media (max-width: 640px) {
+        .contact-form {
+          padding: 1.8rem 1.4rem;
+        }
+        .contact-form h3 {
+          font-size: 2.1rem;
+          margin-bottom: 0.3rem;
+        }
+        .cf-sub {
+          font-size: 1.25rem;
+          margin-bottom: 1.4rem;
+        }
+        .cf-grid {
+          gap: 1rem;
+        }
+        .cf-field {
+          gap: 0.3rem;
+        }
+        .cf-field label {
+          font-size: 1rem;
+        }
+        /* text stays 16px so iPhones don't zoom in on tap */
+        .cf-field input,
+        .cf-field select,
+        .cf-field textarea {
+          font-size: 16px;
+          padding: 0.7rem 1.1rem;
+        }
+        .cf-field textarea {
+          min-height: 0;
+          height: 7rem;
+        }
+        .cf-actions {
+          margin-top: 1.4rem;
+          gap: 0.8rem;
+        }
+        .cf-hint {
+          flex-basis: 100%;
+          font-size: 1.1rem;
+        }
+      }
+
       /* =====================================================
          CONTACT — smaller on laptop (1025px and up)
          ===================================================== */
