@@ -1622,6 +1622,46 @@
         user-select: none;
       }
 
+      /* hint on the hair style photo */
+      .work-hint {
+        position: absolute;
+        top: 61%;
+        left: 70.5%;
+        transform: translateX(-50%) rotate(-6deg);
+        z-index: 21;
+        width: max-content;
+        max-width: 11em;
+        padding: 0.6em 1em;
+        border-radius: var(--radius-pill);
+        background: var(--navy);
+        color: var(--foam);
+        box-shadow: var(--shadow-lift);
+        font-size: clamp(10px, 1.5cqw, 15px);
+        font-weight: 600;
+        line-height: 1.35;
+        pointer-events: none; /* clicks go through to the photo */
+      }
+      .work-hint .touch {
+        display: none;
+      }
+      @media (hover: none) {
+        .work-hint .mouse {
+          display: none;
+        }
+        .work-hint .touch {
+          display: inline;
+        }
+      }
+      @media (max-width: 640px) {
+        .work-hint {
+          left: 77%;
+          max-width: 7.5em;
+        }
+      }
+      .js .work-stage:not(.in-view) .work-hint {
+        opacity: 0;
+      }
+
       /* photos pop in one after another each time the collage scrolls in */
       @keyframes photo-pop {
         from {
@@ -3266,6 +3306,10 @@
               class="img7"
               loading="lazy"
             />
+            <span class="work-hint">
+              <span class="mouse">Double click to see more</span>
+              <span class="touch">Double tap to see more</span>
+            </span>
           </div>
         </div>
       </div>
