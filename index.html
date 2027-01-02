@@ -324,9 +324,8 @@
         position: fixed;
         top: 0;
         right: 0;
+        bottom: 0;
         width: min(320px, 86vw);
-        height: 100vh;
-        height: 100svh;
         isolation: isolate;
         overflow: hidden;
         background:
@@ -1257,6 +1256,13 @@
       @media (max-width: 480px) {
         #section3 {
           padding: 5vw 0;
+        }
+      }
+
+      /* phones: keep the photo and dashed ring clear of the heading */
+      @media (max-width: 768px) {
+        #section3 .heading {
+          margin-bottom: 4rem;
         }
       }
 
@@ -4371,7 +4377,7 @@
         /* ===================================================== */
 
         ScrollTrigger.addEventListener("refresh", () => {
-          if (window.lenis) window.lenis.update();
+          if (window.lenis) window.lenis.resize();
         });
         window.addEventListener("load", () => ScrollTrigger.refresh());
       })();
