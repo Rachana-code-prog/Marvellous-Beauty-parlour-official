@@ -1264,6 +1264,11 @@
         #section3 .heading {
           margin-bottom: 4rem;
         }
+        /* whole circle on screen, drawn over the photo's corner */
+        .media-ring {
+          right: 0.4rem;
+          z-index: 2;
+        }
       }
 
       /* =====================================================
@@ -3007,6 +3012,42 @@
           animation: none !important;
           transition-duration: 0.01ms !important;
         }
+      }
+
+      /* =====================================================
+         TYPE SCALE — one size per kind of text, all screens.
+         Change a value here to change it everywhere.
+         !important so section and screen-size rules can't override.
+         ===================================================== */
+      :root {
+        --fs-text: 1.55rem; /* same as the Signature Ritual paragraph */
+        --fs-card-title: 2.1rem;
+        --fs-heading: clamp(3rem, 5vw, 5.4rem);
+      }
+      #main p,
+      #contact p,
+      .package-items-list li,
+      .feature-detail,
+      .ci-item {
+        font-size: var(--fs-text) !important;
+      }
+      #section2 .heading,
+      #section3 .heading,
+      #services .heading,
+      #section4 .heading,
+      #section5 .heading,
+      .contact-head .heading,
+      #home-service .heading,
+      .banner-content h2 {
+        font-size: var(--fs-heading) !important;
+      }
+      .feature-name,
+      .svc-info h3,
+      .package-title,
+      .contact-form h3,
+      #home-service h3,
+      .contact-info h3 {
+        font-size: var(--fs-card-title) !important;
       }
     </style>
   </head>
